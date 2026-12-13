@@ -154,9 +154,26 @@ jobs:
           set -euo pipefail
           mkdir -p repo
           rsync -a --delete "$GITHUB_WORKSPACE/source/fdroid/repo/" repo/
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("index.html")
+          page = path.read_text(encoding="utf-8")
+          page = page.replace("Repository wird eingerichtet", "Repository verfügbar")
+          page = page.replace(
+              "<p><strong>Status:</strong> Veröffentlichung wird vorbereitet. Noch kein APK-Download verfügbar.</p>",
+              "<p><strong>Status:</strong> SynoCourier ist über F-Droid installierbar.</p>\n"
+              "<p><strong>F-Droid-Repository:</strong> "
+              "<a href=\"https://chialya.github.io/FDroid-Repository/repo/\">"
+              "https://chialya.github.io/FDroid-Repository/repo/</a></p>\n"
+              "<p><strong>Repository-Schlüssel (SHA-256):</strong> "
+              "E6:A4:8D:82:31:CD:7B:8A:4D:2F:90:5F:FA:34:37:E8:47:B1:FA:87:18:7D:FC:F2:50:DF:BF:B5:84:B6:28:24</p>"
+          )
+          path.write_text(page, encoding="utf-8")
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repo
+          git add repo index.html
           if ! git diff --cached --quiet; then
             git commit -m "Publish SynoCourier F-Droid repository"
             git push origin gh-pages
