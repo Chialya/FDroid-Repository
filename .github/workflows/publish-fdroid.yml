@@ -96,9 +96,29 @@ jobs:
             exit 1
           }
 
+          BADGING=$("$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging "$APK")
+          PACKAGE_NAME=$(printf '%s\\n' "$BADGING" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")
+          VERSION_CODE=$(printf '%s\\n' "$BADGING" | sed -n "s/^package:.*versionCode='\\([^']*\\)'.*/\\1/p")
+          VERSION_NAME=$(printf '%s\\n' "$BADGING" | sed -n "s/^package:.*versionName='\\([^']*\\)'.*/\\1/p")
+          test "$PACKAGE_NAME" = "de.dasuku.synocourier"
+          test "$VERSION_CODE" = "$RUN_NUMBER"
+          test -n "$VERSION_NAME"
+
+          python3 - "$GITHUB_WORKSPACE/source/fdroid/metadata/de.dasuku.synocourier.yml" "$VERSION_NAME" "$VERSION_CODE" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          path = Path(sys.argv[1])
+          text = path.read_text(encoding="utf-8")
+          text = re.sub(r"(?m)^CurrentVersion:.*$", f"CurrentVersion: {sys.argv[2]}", text)
+          text = re.sub(r"(?m)^CurrentVersionCode:.*$", f"CurrentVersionCode: {sys.argv[3]}", text)
+          path.write_text(text, encoding="utf-8")
+          PY
+
           mkdir -p "$GITHUB_WORKSPACE/source/fdroid/repo"
-          cp "$APK" "$GITHUB_WORKSPACE/source/fdroid/repo/de.dasuku.synocourier_${RUN_NUMBER}.apk"
-          echo "Veröffentliche SynoCourier Build $RUN_NUMBER vom Commit $SOURCE_SHA."
+          cp "$APK" "$GITHUB_WORKSPACE/source/fdroid/repo/de.dasuku.synocourier_${VERSION_CODE}.apk"
+          echo "Veröffentliche SynoCourier $VERSION_NAME (Build $VERSION_CODE) vom Commit $SOURCE_SHA."
 
       - name: Prepare the separate F-Droid repository signing key
         working-directory: source/fdroid
