@@ -1,0 +1,5 @@
+repo/
+tmp/
+fdroid-repo-signing.jks
+fdroid-storepass.txt
+fdroid-keypass.txt
