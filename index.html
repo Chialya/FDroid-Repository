@@ -12,9 +12,12 @@
     main{width:min(100%,680px);padding:clamp(28px,6vw,52px);background:var(--panel);border:1px solid #34445b;border-radius:22px;box-shadow:0 20px 60px #0005}
     .mark{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#263b4c;color:var(--accent);font-size:27px;font-weight:700}
     h1{margin:22px 0 8px;font-size:clamp(28px,5vw,40px);line-height:1.15}
+    h2{margin:30px 0 6px;font-size:21px}
     p{color:var(--muted);margin:10px 0}
     .status{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:8px 13px;border:1px solid #536176;border-radius:999px;color:#d9e3ee;font-size:14px}
     .dot{width:8px;height:8px;border-radius:50%;background:#e5b567}
+    .app{margin-top:24px;padding:18px 20px;border:1px solid #34445b;border-radius:14px;background:#151f30}
+    .app p{margin:6px 0}
     a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
     footer{margin-top:34px;padding-top:18px;border-top:1px solid #34445b;color:#8796aa;font-size:13px}
   </style>
@@ -23,9 +26,14 @@
   <main>
     <div class="mark" aria-hidden="true">F</div>
     <h1>Chialya F-Droid Repository</h1>
-    <p>Hier werden künftig signierte Android-Apps aus meinen Open-Source-Projekten bereitgestellt.</p>
+    <p>Signierte Android-Apps aus meinen Open-Source-Projekten.</p>
     <div class="status"><span class="dot" aria-hidden="true"></span> Repository wird eingerichtet</div>
-    <p>Der F-Droid-Repository-Index und die veröffentlichten Apps werden hier ergänzt, sobald die Veröffentlichung eingerichtet ist.</p>
+    <section class="app">
+      <h2>SynoCourier</h2>
+      <p>Android-App für die Sicherung und Wiederherstellung von Daten mit Synology-NAS.</p>
+      <p><strong>Status:</strong> Veröffentlichung wird vorbereitet. Noch kein APK-Download verfügbar.</p>
+      <p><a href="https://github.com/Chialya/SynoCourier">SynoCourier auf GitHub</a></p>
+    </section>
     <footer>Bereitstellung über GitHub Pages · <a href="https://github.com/Chialya/FDroid-Repository">Quellrepository auf GitHub</a></footer>
   </main>
 </body>
