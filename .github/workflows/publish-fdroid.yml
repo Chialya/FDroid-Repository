@@ -1,0 +1,143 @@
+name: Publish SynoCourier F-Droid Repository
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build and publish F-Droid index
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout workflow and configuration
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: source
+          persist-credentials: true
+
+      - name: Checkout GitHub Pages branch
+        uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+          path: pages
+          persist-credentials: true
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android build tools and fdroidserver
+        run: |
+          set -euo pipefail
+          sdkmanager "build-tools;37.0.0"
+          sudo apt-get update
+          sudo apt-get install -y fdroidserver rsync jq
+
+      - name: Download the APK for the current SynoCourier main commit
+        env:
+          SYNOCOURIER_READ_TOKEN: ${{ secrets.SYNOCOURIER_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$SYNOCOURIER_READ_TOKEN" || {
+            echo "GitHub Secret SYNOCOURIER_READ_TOKEN fehlt."
+            exit 1
+          }
+
+          API="https://api.github.com/repos/Chialya/SynoCourier"
+          AUTH="Authorization: Bearer $SYNOCOURIER_READ_TOKEN"
+          ACCEPT="Accept: application/vnd.github+json"
+
+          SOURCE_SHA=$(curl -fsSL -H "$AUTH" -H "$ACCEPT" "$API/branches/main" | jq -r '.commit.sha')
+          RUNS=$(curl -fsSL -H "$AUTH" -H "$ACCEPT" "$API/actions/runs?branch=main&status=success&per_page=100")
+          RUN_ID=$(printf '%s' "$RUNS" | jq -r --arg sha "$SOURCE_SHA" '
+            [.workflow_runs[] | select(.head_sha == $sha and .name == "SynoCourier Android APK" and .conclusion == "success")][0].id // empty
+          ')
+          RUN_NUMBER=$(printf '%s' "$RUNS" | jq -r --arg sha "$SOURCE_SHA" '
+            [.workflow_runs[] | select(.head_sha == $sha and .name == "SynoCourier Android APK" and .conclusion == "success")][0].run_number // empty
+          ')
+
+          test -n "$RUN_ID" || {
+            echo "Für den aktuellen main-Commit $SOURCE_SHA existiert kein erfolgreicher SynoCourier-APK-Build."
+            exit 1
+          }
+
+          ARTIFACTS=$(curl -fsSL -H "$AUTH" -H "$ACCEPT" "$API/actions/runs/$RUN_ID/artifacts")
+          ARTIFACT_ID=$(printf '%s' "$ARTIFACTS" | jq -r '
+            [.artifacts[] | select(.name == "SynoCourier-APK" and .expired == false)][0].id // empty
+          ')
+          test -n "$ARTIFACT_ID" || {
+            echo "Kein gültiges SynoCourier-APK-Artefakt für Build $RUN_NUMBER gefunden."
+            exit 1
+          }
+
+          mkdir -p "$RUNNER_TEMP/synocourier-apk"
+          curl -fLsS -H "$AUTH" -H "$ACCEPT" \
+            "$API/actions/artifacts/$ARTIFACT_ID/zip" \
+            -o "$RUNNER_TEMP/synocourier-apk/artifact.zip"
+          unzip -q "$RUNNER_TEMP/synocourier-apk/artifact.zip" -d "$RUNNER_TEMP/synocourier-apk"
+          APK=$(find "$RUNNER_TEMP/synocourier-apk" -maxdepth 2 -type f -name '*.apk' -print -quit)
+          test -n "$APK"
+
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/apk-signature.txt"
+          ACTUAL_CERT=$(awk '/certificate SHA-256 digest:/ {print tolower($NF); exit}' "$RUNNER_TEMP/apk-signature.txt")
+          EXPECTED_CERT="76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+          test "$ACTUAL_CERT" = "$EXPECTED_CERT" || {
+            echo "Unerwartetes SynoCourier-App-Zertifikat: $ACTUAL_CERT"
+            exit 1
+          }
+
+          mkdir -p "$GITHUB_WORKSPACE/source/fdroid/repo"
+          cp "$APK" "$GITHUB_WORKSPACE/source/fdroid/repo/de.dasuku.synocourier_${RUN_NUMBER}.apk"
+          echo "Veröffentliche SynoCourier Build $RUN_NUMBER vom Commit $SOURCE_SHA."
+
+      - name: Prepare the separate F-Droid repository signing key
+        working-directory: source/fdroid
+        env:
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+          FDROID_KEY_PASSWORD: ${{ secrets.FDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$FDROID_KEYSTORE_BASE64"
+          test -n "$FDROID_KEYSTORE_PASSWORD"
+          test -n "$FDROID_KEY_PASSWORD"
+          printf '%s' "$FDROID_KEYSTORE_BASE64" | base64 --decode > fdroid-repo-signing.jks
+          printf '%s' "$FDROID_KEYSTORE_PASSWORD" > fdroid-storepass.txt
+          printf '%s' "$FDROID_KEY_PASSWORD" > fdroid-keypass.txt
+          test -s fdroid-repo-signing.jks
+
+      - name: Generate the signed F-Droid repository index
+        working-directory: source/fdroid
+        run: |
+          set -euo pipefail
+          mkdir -p repo
+          if [ -d "$GITHUB_WORKSPACE/pages/repo" ]; then
+            rsync -a "$GITHUB_WORKSPACE/pages/repo/" repo/
+          fi
+          fdroid update --create-metadata --pretty
+          test -s repo/index.jar
+          jarsigner -verify repo/index.jar
+
+      - name: Publish repository files to GitHub Pages
+        working-directory: pages
+        run: |
+          set -euo pipefail
+          mkdir -p repo
+          rsync -a --delete "$GITHUB_WORKSPACE/source/fdroid/repo/" repo/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish SynoCourier F-Droid repository"
+            git push origin gh-pages
+          fi
