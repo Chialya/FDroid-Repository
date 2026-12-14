@@ -1,4 +1,6 @@
 # Einmaliger, expliziter Veröffentlichungsstart über Commit-Nachricht [run-fdroid] TAG.
+# Nachtrag: calculator-inator-build-35 war bereits veröffentlicht, bevor dieser Workflow
+# den Dispatch-Typ kannte; dieser Commit stößt die Indexierung dafür manuell an.
 name: Publish F-Droid Repository
 
 on:
