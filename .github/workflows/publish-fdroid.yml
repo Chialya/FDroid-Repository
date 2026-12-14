@@ -156,16 +156,17 @@ jobs:
           page = path.read_text(encoding="utf-8")
           page = page.replace("Repository wird eingerichtet", "Repository verfügbar")
           page = page.replace(
-              "<p><strong>Status:</strong> Veröffentlichung wird vorbereitet. Noch kein APK-Download verfügbar.</p>",
-              "<p><strong>Status:</strong> SynoCourier ist über F-Droid installierbar.</p>\n"
-              "<p><strong>F-Droid-Repository:</strong> "
-              "<a href=\\"https://chialya.github.io/FDroid-Repository/repo/\\">"
-              "https://chialya.github.io/FDroid-Repository/repo/</a></p>\n"
-              "<p><strong>Repository-Schlüssel (SHA-256):</strong> "
-              "94:20:8A:D4:C8:65:3C:05:A8:9A:E2:33:F1:CE:96:75:04:2B:C4:F8:1C:7D:17:85:93:55:E0:92:1C:94:87:E4</p>"
+              '<p><strong>Status:</strong> Veröffentlichung wird vorbereitet. Noch kein APK-Download verfügbar.</p>',
+              (
+                  '<p><strong>Status:</strong> SynoCourier ist über F-Droid installierbar.</p>\\n'
+                  '<p><strong>F-Droid-Repository:</strong> '
+                  '<a href="https://chialya.github.io/FDroid-Repository/repo/">'
+                  'https://chialya.github.io/FDroid-Repository/repo/</a></p>\\n'
+                  '<p><strong>Repository-Schlüssel (SHA-256):</strong> '
+                  '94:20:8A:D4:C8:65:3C:05:A8:9A:E2:33:F1:CE:96:75:04:2B:C4:F8:1C:7D:17:85:93:55:E0:92:1C:94:87:E4</p>'
+              )
           )
           path.write_text(page, encoding="utf-8")
-          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add repo index.html
