@@ -1,16 +1,15 @@
 name: Publish SynoCourier F-Droid Repository
 
 on:
+  repository_dispatch:
+    types:
+      - synocourier-apk-ready
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/publish-fdroid.yml"
-      - "fdroid/**"
-
-permissions:
-  contents: write
+    inputs:
+      tag:
+        description: "Release-Tag mit der zu veröffentlichenden APK"
+        required: true
+        type: string
 
 jobs:
   publish:
@@ -49,50 +48,27 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fdroidserver rsync jq
 
-      - name: Download the APK for the current SynoCourier main commit
+      - name: Download and verify the APK from the SynoCourier release
         env:
-          SYNOCOURIER_READ_TOKEN: ${{ secrets.SYNOCOURIER_READ_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_TAG: ${{ github.event.client_payload.tag }}
+          MANUAL_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          test -n "$SYNOCOURIER_READ_TOKEN" || {
-            echo "GitHub Secret SYNOCOURIER_READ_TOKEN fehlt."
-            exit 1
-          }
-
-          API="https://api.github.com/repos/Chialya/SynoCourier"
-          AUTH="Authorization: Bearer $SYNOCOURIER_READ_TOKEN"
-          ACCEPT="Accept: application/vnd.github+json"
-
-          SOURCE_SHA=$(curl -fsSL -H "$AUTH" -H "$ACCEPT" "$API/branches/main" | jq -r '.commit.sha')
-          RUNS=$(curl -fsSL -H "$AUTH" -H "$ACCEPT" "$API/actions/runs?branch=main&status=success&per_page=100")
-          RUN_ID=$(printf '%s' "$RUNS" | jq -r --arg sha "$SOURCE_SHA" '
-            [.workflow_runs[] | select(.head_sha == $sha and .name == "SynoCourier Android APK" and .conclusion == "success")][0].id // empty
-          ')
-          RUN_NUMBER=$(printf '%s' "$RUNS" | jq -r --arg sha "$SOURCE_SHA" '
-            [.workflow_runs[] | select(.head_sha == $sha and .name == "SynoCourier Android APK" and .conclusion == "success")][0].run_number // empty
-          ')
-
-          test -n "$RUN_ID" || {
-            echo "Für den aktuellen main-Commit $SOURCE_SHA existiert kein erfolgreicher SynoCourier-APK-Build."
-            exit 1
-          }
-
-          ARTIFACTS=$(curl -fsSL -H "$AUTH" -H "$ACCEPT" "$API/actions/runs/$RUN_ID/artifacts")
-          ARTIFACT_ID=$(printf '%s' "$ARTIFACTS" | jq -r '
-            [.artifacts[] | select(.name == "SynoCourier-APK" and .expired == false)][0].id // empty
-          ')
-          test -n "$ARTIFACT_ID" || {
-            echo "Kein gültiges SynoCourier-APK-Artefakt für Build $RUN_NUMBER gefunden."
-            exit 1
-          }
+          if [ "$GITHUB_EVENT_NAME" = "repository_dispatch" ]; then
+            TAG="$DISPATCH_TAG"
+          else
+            TAG="$MANUAL_TAG"
+          fi
+          test -n "$TAG" || { echo "Kein Release-Tag übergeben."; exit 1; }
 
           mkdir -p "$RUNNER_TEMP/synocourier-apk"
-          curl -fLsS -H "$AUTH" -H "$ACCEPT" \
-            "$API/actions/artifacts/$ARTIFACT_ID/zip" \
-            -o "$RUNNER_TEMP/synocourier-apk/artifact.zip"
-          unzip -q "$RUNNER_TEMP/synocourier-apk/artifact.zip" -d "$RUNNER_TEMP/synocourier-apk"
-          APK=$(find "$RUNNER_TEMP/synocourier-apk" -maxdepth 2 -type f -name '*.apk' -print -quit)
-          test -n "$APK"
+          gh release download "$TAG" \
+            --repo Chialya/FDroid-Repository \
+            --pattern '*.apk' \
+            --dir "$RUNNER_TEMP/synocourier-apk"
+          APK=$(find "$RUNNER_TEMP/synocourier-apk" -maxdepth 1 -type f -name '*.apk' -print -quit)
+          test -n "$APK" || { echo "Keine APK im Release $TAG gefunden."; exit 1; }
 
           "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/apk-signature.txt"
           ACTUAL_CERT=$(awk '/certificate SHA-256 digest:/ {print tolower($NF); exit}' "$RUNNER_TEMP/apk-signature.txt")
@@ -107,7 +83,7 @@ jobs:
           VERSION_CODE=$(printf '%s\n' "$BADGING" | sed -n "s/^package:.*versionCode='\\([^']*\\)'.*/\\1/p")
           VERSION_NAME=$(printf '%s\n' "$BADGING" | sed -n "s/^package:.*versionName='\\([^']*\\)'.*/\\1/p")
           test "$PACKAGE_NAME" = "de.dasuku.synocourier"
-          test "$VERSION_CODE" = "$RUN_NUMBER"
+          [[ "$VERSION_CODE" =~ ^[0-9]+$ ]]
           test -n "$VERSION_NAME"
 
           python3 - "$GITHUB_WORKSPACE/source/fdroid/metadata/de.dasuku.synocourier.yml" "$VERSION_NAME" "$VERSION_CODE" <<'PY'
@@ -124,7 +100,7 @@ jobs:
 
           mkdir -p "$GITHUB_WORKSPACE/source/fdroid/repo"
           cp "$APK" "$GITHUB_WORKSPACE/source/fdroid/repo/de.dasuku.synocourier_${VERSION_CODE}.apk"
-          echo "Veröffentliche SynoCourier $VERSION_NAME (Build $VERSION_CODE) vom Commit $SOURCE_SHA."
+          echo "Veröffentliche SynoCourier $VERSION_NAME (Build $VERSION_CODE) aus Release $TAG."
 
       - name: Prepare the separate F-Droid repository signing key
         working-directory: source/fdroid
