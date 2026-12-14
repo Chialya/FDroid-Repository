@@ -106,22 +106,21 @@ jobs:
         working-directory: source/fdroid
         env:
           FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_REPO_SIGNING }}
-          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_REPO_KEYSTORE_PASSWORD }}
-          FDROID_KEY_PASSWORD: ${{ secrets.FDROID_REPO_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           test -n "$FDROID_KEYSTORE_BASE64"
-          test -n "$FDROID_KEYSTORE_PASSWORD"
-          test -n "$FDROID_KEY_PASSWORD"
           printf '%s' "$FDROID_KEYSTORE_BASE64" | base64 --decode > fdroid-repo-signing.jks
-          printf '%s' "$FDROID_KEYSTORE_PASSWORD" > fdroid-storepass.txt
-          printf '%s' "$FDROID_KEY_PASSWORD" > fdroid-keypass.txt
           test -s fdroid-repo-signing.jks
 
       - name: Generate the signed F-Droid repository index
         working-directory: source/fdroid
+        env:
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_REPO_KEYSTORE_PASSWORD }}
+          FDROID_KEY_PASSWORD: ${{ secrets.FDROID_REPO_KEY_PASSWORD }}
         run: |
           set -euo pipefail
+          test -n "$FDROID_KEYSTORE_PASSWORD"
+          test -n "$FDROID_KEY_PASSWORD"
           mkdir -p repo
           if [ -d "$GITHUB_WORKSPACE/pages/repo" ]; then
             rsync -a "$GITHUB_WORKSPACE/pages/repo/" repo/
