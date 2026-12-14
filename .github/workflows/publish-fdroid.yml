@@ -1,4 +1,4 @@
-name: Publish SynoCourier F-Droid Repository
+name: Publish F-Droid Repository
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
   repository_dispatch:
     types:
       - synocourier-apk-ready
+      - shade-apk-ready
   workflow_dispatch:
     inputs:
       tag:
@@ -57,16 +58,25 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fdroidserver rsync jq
 
-      - name: Download and verify the APK from the SynoCourier release
+      - name: Download and verify the APK from the app release
         env:
           GH_TOKEN: ${{ github.token }}
           DISPATCH_TAG: ${{ github.event.client_payload.tag }}
+          DISPATCH_TYPE: ${{ github.event.action }}
           MANUAL_TAG: ${{ inputs.tag }}
           PUSH_TAG: synocourier-build-321
         run: |
           set -euo pipefail
+          APP_NAME="SynoCourier"
+          PACKAGE_NAME_EXPECTED="de.dasuku.synocourier"
+          METADATA_FILE="de.dasuku.synocourier.yml"
           if [ "$GITHUB_EVENT_NAME" = "repository_dispatch" ]; then
             TAG="$DISPATCH_TAG"
+            if [ "$DISPATCH_TYPE" = "shade-apk-ready" ]; then
+              APP_NAME="Shade Launcher 2"
+              PACKAGE_NAME_EXPECTED="de.dasuku.shade2"
+              METADATA_FILE="de.dasuku.shade2.yml"
+            fi
           elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             TAG="$MANUAL_TAG"
           else
@@ -74,19 +84,19 @@ jobs:
           fi
           test -n "$TAG" || { echo "Kein Release-Tag übergeben."; exit 1; }
 
-          mkdir -p "$RUNNER_TEMP/synocourier-apk"
+          mkdir -p "$RUNNER_TEMP/app-apk"
           gh release download "$TAG" \
             --repo Chialya/FDroid-Repository \
             --pattern '*.apk' \
-            --dir "$RUNNER_TEMP/synocourier-apk"
-          APK=$(find "$RUNNER_TEMP/synocourier-apk" -maxdepth 1 -type f -name '*.apk' -print -quit)
+            --dir "$RUNNER_TEMP/app-apk"
+          APK=$(find "$RUNNER_TEMP/app-apk" -maxdepth 1 -type f -name '*.apk' -print -quit)
           test -n "$APK" || { echo "Keine APK im Release $TAG gefunden."; exit 1; }
 
           "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/apk-signature.txt"
           ACTUAL_CERT=$(awk '/certificate SHA-256 digest:/ {print tolower($NF); exit}' "$RUNNER_TEMP/apk-signature.txt")
           EXPECTED_CERT="76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
           test "$ACTUAL_CERT" = "$EXPECTED_CERT" || {
-            echo "Unerwartetes SynoCourier-App-Zertifikat: $ACTUAL_CERT"
+            echo "Unerwartetes App-Zertifikat: $ACTUAL_CERT"
             exit 1
           }
 
@@ -94,11 +104,14 @@ jobs:
           PACKAGE_NAME=$(printf '%s\n' "$BADGING" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")
           VERSION_CODE=$(printf '%s\n' "$BADGING" | sed -n "s/^package:.*versionCode='\\([^']*\\)'.*/\\1/p")
           VERSION_NAME=$(printf '%s\n' "$BADGING" | sed -n "s/^package:.*versionName='\\([^']*\\)'.*/\\1/p")
-          test "$PACKAGE_NAME" = "de.dasuku.synocourier"
+          test "$PACKAGE_NAME" = "$PACKAGE_NAME_EXPECTED" || {
+            echo "Falsche Paket-ID: $PACKAGE_NAME (erwartet: $PACKAGE_NAME_EXPECTED)"
+            exit 1
+          }
           [[ "$VERSION_CODE" =~ ^[0-9]+$ ]]
           test -n "$VERSION_NAME"
 
-          python3 - "$GITHUB_WORKSPACE/source/fdroid/metadata/de.dasuku.synocourier.yml" "$VERSION_NAME" "$VERSION_CODE" <<'PY'
+          python3 - "$GITHUB_WORKSPACE/source/fdroid/metadata/$METADATA_FILE" "$VERSION_NAME" "$VERSION_CODE" <<'PY'
           from pathlib import Path
           import re
           import sys
@@ -111,8 +124,8 @@ jobs:
           PY
 
           mkdir -p "$GITHUB_WORKSPACE/source/fdroid/repo"
-          cp "$APK" "$GITHUB_WORKSPACE/source/fdroid/repo/de.dasuku.synocourier_${VERSION_CODE}.apk"
-          echo "Veröffentliche SynoCourier $VERSION_NAME (Build $VERSION_CODE) aus Release $TAG."
+          cp "$APK" "$GITHUB_WORKSPACE/source/fdroid/repo/${PACKAGE_NAME}_${VERSION_CODE}.apk"
+          echo "Veröffentliche $APP_NAME $VERSION_NAME (Build $VERSION_CODE) aus Release $TAG."
 
       - name: Prepare the separate F-Droid repository signing key
         working-directory: source/fdroid
