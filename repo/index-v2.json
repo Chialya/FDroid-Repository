@@ -1,0 +1,130 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "Chialya F-Droid Repository"
+    },
+    "description": {
+      "en-US": "Signierte Android-Apps von Chialya."
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/icon.png",
+        "sha256": "aaf83869854956f9c08f6ca3c8ea8236c839295478cb3132b5ddaacd835e92f9",
+        "size": 808
+      }
+    },
+    "address": "https://chialya.github.io/FDroid-Repository/repo",
+    "timestamp": 1797216816000,
+    "categories": {
+      "System": {
+        "name": {
+          "en-US": "System"
+        }
+      }
+    }
+  },
+  "packages": {
+    "de.dasuku.synocourier": {
+      "metadata": {
+        "added": 1797216816000,
+        "categories": [
+          "System"
+        ],
+        "lastUpdated": 1797216816000,
+        "authorName": "Chialya",
+        "name": {
+          "en-US": "SynoCourier"
+        },
+        "summary": {
+          "en-US": "SMS, Anruflisten und Signal-Backups mit einem Synology-NAS sichern"
+        },
+        "description": {
+          "en-US": "Sichert SMS-Nachrichten und Anruflisten sowie Signal-Backups auf einem\nSynology-NAS. Unterstützt die Wiederherstellung der gesicherten Daten.\n"
+        },
+        "preferredSigner": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+      },
+      "versions": {
+        "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1": {
+          "added": 1797216816000,
+          "file": {
+            "name": "/de.dasuku.synocourier_321.apk",
+            "sha256": "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1",
+            "size": 3711989
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "3",
+            "versionCode": 321,
+            "usesSdk": {
+              "minSdkVersion": 36,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_LOCAL_NETWORK"
+              },
+              {
+                "name": "android.permission.READ_SMS"
+              },
+              {
+                "name": "android.permission.WRITE_SMS"
+              },
+              {
+                "name": "android.permission.SEND_SMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_SMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_MMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_WAP_PUSH"
+              },
+              {
+                "name": "android.permission.READ_CALL_LOG"
+              },
+              {
+                "name": "android.permission.WRITE_CALL_LOG"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "de.dasuku.synocourier.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
