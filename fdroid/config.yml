@@ -3,8 +3,8 @@ repo_url: "https://chialya.github.io/FDroid-Repository/repo"
 repo_description: "Signierte Android-Apps von Chialya."
 repo_keyalias: fdroidrepo
 keystore: fdroid-repo-signing.jks
-keystorepassfile: fdroid-storepass.txt
-keypassfile: fdroid-keypass.txt
+keystorepass: {env: FDROID_KEYSTORE_PASSWORD}
+keypass: {env: FDROID_KEY_PASSWORD}
 archive_older: 0
 repo_maxage: 0
 update_stats: false
