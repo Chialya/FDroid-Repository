@@ -172,6 +172,7 @@ jobs:
           path = Path("index.html")
           page = path.read_text(encoding="utf-8")
           page = page.replace("Repository wird eingerichtet", "Repository verfügbar")
+          page = page.replace("https://chialya.github.io/FDroid-Repository/repo/", "https://chialya.github.io/FDroid-Repository/fdroid/repo")
           page = page.replace(
               '<p><strong>Status:</strong> Veröffentlichung wird vorbereitet. Noch kein APK-Download verfügbar.</p>',
               (
