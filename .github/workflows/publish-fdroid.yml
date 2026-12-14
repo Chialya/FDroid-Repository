@@ -11,6 +11,11 @@ on:
         description: "Release-Tag mit der zu veröffentlichenden APK"
         required: true
         type: string
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/publish-fdroid.yml
 
 permissions:
   contents: write
@@ -63,6 +68,7 @@ jobs:
           DISPATCH_TAG: ${{ github.event.client_payload.tag }}
           DISPATCH_TYPE: ${{ github.event.action }}
           MANUAL_TAG: ${{ inputs.tag }}
+          PUSH_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           APP_NAME=""
@@ -88,27 +94,29 @@ jobs:
             esac
           elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             TAG="$MANUAL_TAG"
-            case "$TAG" in
-              build-*)
-                APP_NAME="Shade Launcher 2"
-                PACKAGE_NAME_EXPECTED="de.dasuku.shade2"
-                METADATA_FILE="de.dasuku.shade2.yml"
-                ;;
-              synocourier-build-*)
-                APP_NAME="SynoCourier"
-                PACKAGE_NAME_EXPECTED="de.dasuku.synocourier"
-                METADATA_FILE="de.dasuku.synocourier.yml"
-                ;;
-              *)
-                echo "Release-Tag kann keiner App zugeordnet werden: $TAG"
-                exit 1
-                ;;
-            esac
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            TAG=$(printf '%s' "$PUSH_MESSAGE" | sed -n 's/.*\[run-fdroid\][[:space:]]*\(build-[^[:space:]]*\|synocourier-build-[^[:space:]]*\).*/\1/p')
           else
             echo "Nicht unterstütztes Auslöser-Ereignis: $GITHUB_EVENT_NAME"
             exit 1
           fi
           test -n "$TAG" || { echo "Kein Release-Tag übergeben."; exit 1; }
+          case "$TAG" in
+            build-*)
+              APP_NAME="Shade Launcher 2"
+              PACKAGE_NAME_EXPECTED="de.dasuku.shade2"
+              METADATA_FILE="de.dasuku.shade2.yml"
+              ;;
+            synocourier-build-*)
+              APP_NAME="SynoCourier"
+              PACKAGE_NAME_EXPECTED="de.dasuku.synocourier"
+              METADATA_FILE="de.dasuku.synocourier.yml"
+              ;;
+            *)
+              echo "Release-Tag kann keiner App zugeordnet werden: $TAG"
+              exit 1
+              ;;
+          esac
 
           mkdir -p "$RUNNER_TEMP/app-apk"
           gh release download "$TAG" \
@@ -221,7 +229,15 @@ jobs:
           git add -A fdroid/repo repo index.html
           if ! git diff --cached --quiet; then
             git commit -m "Publish F-Droid repository"
-            git fetch origin gh-pages
-            git rebase origin/gh-pages
-            git push origin HEAD:gh-pages
+            for attempt in 1 2 3 4 5; do
+              git fetch origin gh-pages
+              git rebase origin/gh-pages
+              if git push origin HEAD:gh-pages; then
+                exit 0
+              fi
+              echo "Push-Konflikt (Versuch $attempt/5), aktualisiere gh-pages erneut."
+              git rebase --abort || true
+            done
+            echo "Veröffentlichung nach fünf Push-Versuchen fehlgeschlagen."
+            exit 1
           fi
