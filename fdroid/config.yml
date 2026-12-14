@@ -1,5 +1,5 @@
 repo_name: "Chialya F-Droid Repository"
-repo_url: "https://chialya.github.io/FDroid-Repository/repo"
+repo_url: "https://chialya.github.io/FDroid-Repository/fdroid/repo"
 repo_description: "Signierte Android-Apps von Chialya."
 repo_keyalias: repokey
 keystore: fdroid-repo-signing.jks
