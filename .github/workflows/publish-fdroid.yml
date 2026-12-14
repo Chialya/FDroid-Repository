@@ -124,7 +124,7 @@ jobs:
           test -s fdroid-repo-signing.jks
           echo "Im Keystore vorhandene Aliase:"
           keytool -list -keystore fdroid-repo-signing.jks -storepass "$FDROID_KEYSTORE_PASSWORD"
-          echo "In fdroid/config.yml erwarteter Alias: fdroidrepo"
+          echo "In fdroid/config.yml erwarteter Alias: repokey"
 
       - name: Generate the signed F-Droid repository index
         working-directory: source/fdroid
@@ -162,7 +162,7 @@ jobs:
               "<a href=\\"https://chialya.github.io/FDroid-Repository/repo/\\">"
               "https://chialya.github.io/FDroid-Repository/repo/</a></p>\n"
               "<p><strong>Repository-Schlüssel (SHA-256):</strong> "
-              "E6:A4:8D:82:31:CD:7B:8A:4D:2F:90:5F:FA:34:37:E8:47:B1:FA:87:18:7D:FC:F2:50:DF:BF:B5:84:B6:28:24</p>"
+              "94:20:8A:D4:C8:65:3C:05:A8:9A:E2:33:F1:CE:96:75:04:2B:C4:F8:1C:7D:17:85:93:55:E0:92:1C:94:87:E4</p>"
           )
           path.write_text(page, encoding="utf-8")
           PY
