@@ -1,11 +1,6 @@
 name: Publish F-Droid Repository
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/publish-fdroid.yml
   repository_dispatch:
     types:
       - synocourier-apk-ready
@@ -19,6 +14,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: fdroid-repository-publish
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -64,23 +63,50 @@ jobs:
           DISPATCH_TAG: ${{ github.event.client_payload.tag }}
           DISPATCH_TYPE: ${{ github.event.action }}
           MANUAL_TAG: ${{ inputs.tag }}
-          PUSH_TAG: synocourier-build-321
         run: |
           set -euo pipefail
-          APP_NAME="SynoCourier"
-          PACKAGE_NAME_EXPECTED="de.dasuku.synocourier"
-          METADATA_FILE="de.dasuku.synocourier.yml"
+          APP_NAME=""
+          PACKAGE_NAME_EXPECTED=""
+          METADATA_FILE=""
           if [ "$GITHUB_EVENT_NAME" = "repository_dispatch" ]; then
             TAG="$DISPATCH_TAG"
-            if [ "$DISPATCH_TYPE" = "shade-apk-ready" ]; then
-              APP_NAME="Shade Launcher 2"
-              PACKAGE_NAME_EXPECTED="de.dasuku.shade2"
-              METADATA_FILE="de.dasuku.shade2.yml"
-            fi
+            case "$DISPATCH_TYPE" in
+              shade-apk-ready)
+                APP_NAME="Shade Launcher 2"
+                PACKAGE_NAME_EXPECTED="de.dasuku.shade2"
+                METADATA_FILE="de.dasuku.shade2.yml"
+                ;;
+              synocourier-apk-ready)
+                APP_NAME="SynoCourier"
+                PACKAGE_NAME_EXPECTED="de.dasuku.synocourier"
+                METADATA_FILE="de.dasuku.synocourier.yml"
+                ;;
+              *)
+                echo "Unbekannter Dispatch-Typ: $DISPATCH_TYPE"
+                exit 1
+                ;;
+            esac
           elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             TAG="$MANUAL_TAG"
+            case "$TAG" in
+              build-*)
+                APP_NAME="Shade Launcher 2"
+                PACKAGE_NAME_EXPECTED="de.dasuku.shade2"
+                METADATA_FILE="de.dasuku.shade2.yml"
+                ;;
+              synocourier-build-*)
+                APP_NAME="SynoCourier"
+                PACKAGE_NAME_EXPECTED="de.dasuku.synocourier"
+                METADATA_FILE="de.dasuku.synocourier.yml"
+                ;;
+              *)
+                echo "Release-Tag kann keiner App zugeordnet werden: $TAG"
+                exit 1
+                ;;
+            esac
           else
-            TAG="$PUSH_TAG"
+            echo "Nicht unterstütztes Auslöser-Ereignis: $GITHUB_EVENT_NAME"
+            exit 1
           fi
           test -n "$TAG" || { echo "Kein Release-Tag übergeben."; exit 1; }
 
@@ -155,6 +181,10 @@ jobs:
           if [ -d "$GITHUB_WORKSPACE/pages/fdroid/repo" ]; then
             rsync -a "$GITHUB_WORKSPACE/pages/fdroid/repo/" repo/
           fi
+          # Vorhandene Dateien aus der bisherigen falschen URL-Struktur übernehmen.
+          if [ -d "$GITHUB_WORKSPACE/pages/repo" ]; then
+            rsync -a "$GITHUB_WORKSPACE/pages/repo/" repo/
+          fi
           fdroid update --create-metadata --pretty
           test -s repo/index.jar
           jarsigner -verify repo/index.jar
@@ -190,6 +220,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A fdroid/repo repo index.html
           if ! git diff --cached --quiet; then
-            git commit -m "Publish SynoCourier F-Droid repository"
-            git push origin gh-pages
+            git commit -m "Publish $APP_NAME F-Droid repository"
+            git fetch origin gh-pages
+            git rebase origin/gh-pages
+            git push origin HEAD:gh-pages
           fi
