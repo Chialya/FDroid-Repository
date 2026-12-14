@@ -9,12 +9,12 @@
     "icon": {
       "en-US": {
         "name": "/icons/icon.png",
-        "sha256": "aaf83869854956f9c08f6ca3c8ea8236c839295478cb3132b5ddaacd835e92f9",
-        "size": 808
+        "sha256": "de21070435b4e24c1cc4df6f55f52702c1f84b80840689de6669a2ea231f2169",
+        "size": 818
       }
     },
-    "address": "https://chialya.github.io/FDroid-Repository/repo",
-    "timestamp": 1797218867000,
+    "address": "https://chialya.github.io/FDroid-Repository/fdroid/repo",
+    "timestamp": 1797229912000,
     "categories": {
       "System": {
         "name": {
@@ -24,94 +24,13 @@
     }
   },
   "packages": {
-    "de.dasuku.shade2": {
-      "metadata": {
-        "added": 1797218867000,
-        "categories": [
-          "System"
-        ],
-        "issueTracker": "https://github.com/chialya/shade/issues",
-        "lastUpdated": 1797218867000,
-        "license": "Apache-2.0",
-        "sourceCode": "https://github.com/chialya/shade",
-        "authorName": "Chialya",
-        "name": {
-          "en-US": "Shade Launcher 2"
-        },
-        "summary": {
-          "en-US": "Schlanker, werbefreier Android-Launcher"
-        },
-        "description": {
-          "en-US": "Shade Launcher 2 ist ein schlanker, werbefreier Android-Launcher,\nbasierend auf Google's Launcher3 und dem urspruenglichen Shade Launcher."
-        },
-        "preferredSigner": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
-      },
-      "versions": {
-        "a61462b4f0cfc073fab3cbf3dde235e7ed54e7b92a473ecc1a4031a74757fc9d": {
-          "added": 1797218867000,
-          "file": {
-            "name": "/de.dasuku.shade2_235.apk",
-            "sha256": "a61462b4f0cfc073fab3cbf3dde235e7ed54e7b92a473ecc1a4031a74757fc9d",
-            "size": 5152332
-          },
-          "manifest": {
-            "versionName": "Build 235 (14.12.2026 04:22)",
-            "versionCode": 235,
-            "usesSdk": {
-              "minSdkVersion": 37,
-              "targetSdkVersion": 37
-            },
-            "signer": {
-              "sha256": [
-                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
-              ]
-            },
-            "usesPermission": [
-              {
-                "name": "android.permission.VIBRATE"
-              },
-              {
-                "name": "android.permission.QUERY_ALL_PACKAGES"
-              },
-              {
-                "name": "android.permission.CALL_PHONE"
-              },
-              {
-                "name": "android.permission.SET_WALLPAPER"
-              },
-              {
-                "name": "android.permission.SET_WALLPAPER_HINTS"
-              },
-              {
-                "name": "android.permission.BIND_APPWIDGET"
-              },
-              {
-                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-              },
-              {
-                "name": "android.permission.REQUEST_DELETE_PACKAGES"
-              },
-              {
-                "name": "de.dasuku.shade2.permission.READ_SETTINGS"
-              },
-              {
-                "name": "de.dasuku.shade2.permission.WRITE_SETTINGS"
-              },
-              {
-                "name": "de.dasuku.shade2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-              }
-            ]
-          }
-        }
-      }
-    },
     "de.dasuku.synocourier": {
       "metadata": {
-        "added": 1797216816000,
+        "added": 1797229912000,
         "categories": [
           "System"
         ],
-        "lastUpdated": 1797216816000,
+        "lastUpdated": 1797229912000,
         "authorName": "Chialya",
         "name": {
           "en-US": "SynoCourier"
@@ -126,7 +45,7 @@
       },
       "versions": {
         "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1": {
-          "added": 1797216816000,
+          "added": 1797229912000,
           "file": {
             "name": "/de.dasuku.synocourier_321.apk",
             "sha256": "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1",
@@ -203,10 +122,7 @@
                 "name": "de.dasuku.synocourier.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               }
             ]
-          },
-          "releaseChannels": [
-            "Beta"
-          ]
+          }
         }
       }
     }
