@@ -152,8 +152,8 @@ jobs:
           test -n "$FDROID_KEYSTORE_PASSWORD"
           test -n "$FDROID_KEY_PASSWORD"
           mkdir -p repo
-          if [ -d "$GITHUB_WORKSPACE/pages/repo" ]; then
-            rsync -a "$GITHUB_WORKSPACE/pages/repo/" repo/
+          if [ -d "$GITHUB_WORKSPACE/pages/fdroid/repo" ]; then
+            rsync -a "$GITHUB_WORKSPACE/pages/fdroid/repo/" repo/
           fi
           fdroid update --create-metadata --pretty
           test -s repo/index.jar
@@ -163,8 +163,9 @@ jobs:
         working-directory: pages
         run: |
           set -euo pipefail
-          mkdir -p repo
-          rsync -a --delete "$GITHUB_WORKSPACE/source/fdroid/repo/" repo/
+          mkdir -p fdroid/repo
+          rsync -a --delete "$GITHUB_WORKSPACE/source/fdroid/repo/" fdroid/repo/
+          rm -rf repo
           python3 - <<'PY'
           from pathlib import Path
 
@@ -176,7 +177,7 @@ jobs:
               (
                   '<p><strong>Status:</strong> SynoCourier ist über F-Droid installierbar.</p>\n'
                   '<p><strong>F-Droid-Repository:</strong> '
-                  '<a href="https://chialya.github.io/FDroid-Repository/repo/">'
+                  '<a href="https://chialya.github.io/FDroid-Repository/fdroid/repo">'
                   'https://chialya.github.io/FDroid-Repository/repo/</a></p>\n'
                   '<p><strong>Repository-Schlüssel (SHA-256):</strong> '
                   '94:20:8A:D4:C8:65:3C:05:A8:9A:E2:33:F1:CE:96:75:04:2B:C4:F8:1C:7D:17:85:93:55:E0:92:1C:94:87:E4</p>'
@@ -186,7 +187,7 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repo index.html
+          git add -A fdroid/repo repo index.html
           if ! git diff --cached --quiet; then
             git commit -m "Publish SynoCourier F-Droid repository"
             git push origin gh-pages
