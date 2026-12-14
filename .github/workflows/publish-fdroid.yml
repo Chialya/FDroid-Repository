@@ -1,3 +1,4 @@
+# Einmaliger, expliziter Veröffentlichungsstart über Commit-Nachricht [run-fdroid] TAG.
 name: Publish F-Droid Repository
 
 on:
