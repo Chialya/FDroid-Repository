@@ -178,7 +178,7 @@ jobs:
                   '<p><strong>Status:</strong> SynoCourier ist über F-Droid installierbar.</p>\n'
                   '<p><strong>F-Droid-Repository:</strong> '
                   '<a href="https://chialya.github.io/FDroid-Repository/fdroid/repo">'
-                  'https://chialya.github.io/FDroid-Repository/repo/</a></p>\n'
+                  'https://chialya.github.io/FDroid-Repository/fdroid/repo</a></p>\n'
                   '<p><strong>Repository-Schlüssel (SHA-256):</strong> '
                   '94:20:8A:D4:C8:65:3C:05:A8:9A:E2:33:F1:CE:96:75:04:2B:C4:F8:1C:7D:17:85:93:55:E0:92:1C:94:87:E4</p>'
               )
