@@ -220,7 +220,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A fdroid/repo repo index.html
           if ! git diff --cached --quiet; then
-            git commit -m "Publish $APP_NAME F-Droid repository"
+            git commit -m "Publish F-Droid repository"
             git fetch origin gh-pages
             git rebase origin/gh-pages
             git push origin HEAD:gh-pages
