@@ -123,9 +123,9 @@ jobs:
       - name: Prepare the separate F-Droid repository signing key
         working-directory: source/fdroid
         env:
-          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
-          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
-          FDROID_KEY_PASSWORD: ${{ secrets.FDROID_KEY_PASSWORD }}
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_REPO_SIGNING }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_REPO_KEYSTORE_PASSWORD }}
+          FDROID_KEY_PASSWORD: ${{ secrets.FDROID_REPO_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           test -n "$FDROID_KEYSTORE_BASE64"
