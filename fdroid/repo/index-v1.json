@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797230697000,
+    "timestamp": 1797286847000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -17,8 +17,25 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "Build 235 (14.12.2026 04:22)",
-      "suggestedVersionCode": "235",
+      "suggestedVersionName": "1.3.0",
+      "suggestedVersionCode": "7",
+      "description": "Calculator-inator ist ein Android-Taschenrechner mit zusaetzlichem\nEinheitenumrechner und Waehrungsumrechner (Wechselkurse ueber Frankfurter).\nFork des urspruenglichen, seit 2023 nicht mehr weiterentwickelten\nCalculator-inator-Projekts.\n",
+      "issueTracker": "https://github.com/Chialya/Calculator-inator/issues",
+      "license": "GPL-3.0-only",
+      "name": "Calculator-inator",
+      "sourceCode": "https://github.com/Chialya/Calculator-inator",
+      "summary": "Taschenrechner mit Einheiten- und Waehrungsumrechner",
+      "added": 1797286847000,
+      "packageName": "com.inator.calculator",
+      "lastUpdated": 1797286847000
+    },
+    {
+      "authorName": "Chialya",
+      "categories": [
+        "System"
+      ],
+      "suggestedVersionName": "1",
+      "suggestedVersionCode": "1",
       "description": "Shade Launcher 2 ist ein schlanker, werbefreier Android-Launcher,\nbasierend auf Google's Launcher3 und dem urspruenglichen Shade Launcher.",
       "issueTracker": "https://github.com/chialya/shade/issues",
       "license": "Apache-2.0",
@@ -50,6 +67,32 @@
     }
   ],
   "packages": {
+    "com.inator.calculator": [
+      {
+        "added": 1797286847000,
+        "apkName": "com.inator.calculator_7.apk",
+        "hash": "78e62bc7bb574835a9c101be992dc0abf0971aad65807e8d7a43de7a3b4c760e",
+        "hashType": "sha256",
+        "minSdkVersion": 21,
+        "packageName": "com.inator.calculator",
+        "sig": "b967a917743d6e207cfc53232234516f",
+        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
+        "size": 4764061,
+        "targetSdkVersion": 33,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "com.inator.calculator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 7,
+        "versionName": "1.3.0"
+      }
+    ],
     "de.dasuku.shade2": [
       {
         "added": 1797230696000,

@@ -14,7 +14,7 @@
       }
     },
     "address": "https://chialya.github.io/FDroid-Repository/fdroid/repo",
-    "timestamp": 1797230697000,
+    "timestamp": 1797286847000,
     "categories": {
       "System": {
         "name": {
@@ -24,6 +24,60 @@
     }
   },
   "packages": {
+    "com.inator.calculator": {
+      "metadata": {
+        "added": 1797286847000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/Chialya/Calculator-inator/issues",
+        "lastUpdated": 1797286847000,
+        "license": "GPL-3.0-only",
+        "sourceCode": "https://github.com/Chialya/Calculator-inator",
+        "authorName": "Chialya",
+        "name": {
+          "en-US": "Calculator-inator"
+        },
+        "summary": {
+          "en-US": "Taschenrechner mit Einheiten- und Waehrungsumrechner"
+        },
+        "description": {
+          "en-US": "Calculator-inator ist ein Android-Taschenrechner mit zusaetzlichem\nEinheitenumrechner und Waehrungsumrechner (Wechselkurse ueber Frankfurter).\nFork des urspruenglichen, seit 2023 nicht mehr weiterentwickelten\nCalculator-inator-Projekts.\n"
+        },
+        "preferredSigner": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+      },
+      "versions": {
+        "78e62bc7bb574835a9c101be992dc0abf0971aad65807e8d7a43de7a3b4c760e": {
+          "added": 1797286847000,
+          "file": {
+            "name": "/com.inator.calculator_7.apk",
+            "sha256": "78e62bc7bb574835a9c101be992dc0abf0971aad65807e8d7a43de7a3b4c760e",
+            "size": 4764061
+          },
+          "manifest": {
+            "versionName": "1.3.0",
+            "versionCode": 7,
+            "usesSdk": {
+              "minSdkVersion": 21,
+              "targetSdkVersion": 33
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "com.inator.calculator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    },
     "de.dasuku.shade2": {
       "metadata": {
         "added": 1797230696000,
@@ -101,7 +155,10 @@
                 "name": "de.dasuku.shade2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               }
             ]
-          }
+          },
+          "releaseChannels": [
+            "Beta"
+          ]
         }
       }
     },
