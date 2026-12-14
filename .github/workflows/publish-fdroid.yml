@@ -115,11 +115,16 @@ jobs:
         working-directory: source/fdroid
         env:
           FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_REPO_SIGNING }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_REPO_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           test -n "$FDROID_KEYSTORE_BASE64"
+          test -n "$FDROID_KEYSTORE_PASSWORD"
           printf '%s' "$FDROID_KEYSTORE_BASE64" | base64 --decode > fdroid-repo-signing.jks
           test -s fdroid-repo-signing.jks
+          echo "Im Keystore vorhandene Aliase:"
+          keytool -list -keystore fdroid-repo-signing.jks -storepass "$FDROID_KEYSTORE_PASSWORD"
+          echo "In fdroid/config.yml erwarteter Alias: fdroidrepo"
 
       - name: Generate the signed F-Droid repository index
         working-directory: source/fdroid
