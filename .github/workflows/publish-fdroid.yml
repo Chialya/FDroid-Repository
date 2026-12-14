@@ -124,7 +124,7 @@ jobs:
           test -s fdroid-repo-signing.jks
           echo "Im Keystore vorhandene Aliase:"
           keytool -list -keystore fdroid-repo-signing.jks -storepass "$FDROID_KEYSTORE_PASSWORD"
-          echo "In fdroid/config.yml erwarteter Alias: repokey"
+          echo "In fdroid/config.yml erwarteter Alias: repokey (Keystore-Alias geprüft)"
 
       - name: Generate the signed F-Droid repository index
         working-directory: source/fdroid
