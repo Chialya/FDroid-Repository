@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797286847000,
+    "timestamp": 1797332036000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -17,17 +17,16 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "1.3.0",
-      "suggestedVersionCode": "7",
+      "suggestedVersionName": "Build 45 (15.12.2026 11:49)",
+      "suggestedVersionCode": "45",
       "description": "Calculator-inator ist ein Android-Taschenrechner mit zusaetzlichem\nEinheitenumrechner und Waehrungsumrechner (Wechselkurse ueber Frankfurter).\nFork des urspruenglichen, seit 2023 nicht mehr weiterentwickelten\nCalculator-inator-Projekts.\n",
-      "issueTracker": "https://github.com/Chialya/Calculator-inator/issues",
       "license": "GPL-3.0-only",
       "name": "Calculator-inator",
       "sourceCode": "https://github.com/Chialya/Calculator-inator",
       "summary": "Taschenrechner mit Einheiten- und Waehrungsumrechner",
-      "added": 1797286847000,
-      "packageName": "com.inator.calculator",
-      "lastUpdated": 1797286847000
+      "added": 1797332035000,
+      "packageName": "de.dasuku.calculator_inator",
+      "lastUpdated": 1797332035000
     },
     {
       "authorName": "Chialya",
@@ -67,17 +66,17 @@
     }
   ],
   "packages": {
-    "com.inator.calculator": [
+    "de.dasuku.calculator_inator": [
       {
-        "added": 1797286847000,
-        "apkName": "com.inator.calculator_7.apk",
-        "hash": "78e62bc7bb574835a9c101be992dc0abf0971aad65807e8d7a43de7a3b4c760e",
+        "added": 1797332035000,
+        "apkName": "de.dasuku.calculator_inator_45.apk",
+        "hash": "80c5e755ed67657984ac30e7c6f28eff8ba3710fd100bc67fdeb096a1738dc3d",
         "hashType": "sha256",
         "minSdkVersion": 21,
-        "packageName": "com.inator.calculator",
+        "packageName": "de.dasuku.calculator_inator",
         "sig": "b967a917743d6e207cfc53232234516f",
         "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
-        "size": 4764061,
+        "size": 4764102,
         "targetSdkVersion": 33,
         "uses-permission": [
           [
@@ -85,12 +84,12 @@
             null
           ],
           [
-            "com.inator.calculator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
             null
           ]
         ],
-        "versionCode": 7,
-        "versionName": "1.3.0"
+        "versionCode": 45,
+        "versionName": "Build 45 (15.12.2026 11:49)"
       }
     ],
     "de.dasuku.shade2": [
