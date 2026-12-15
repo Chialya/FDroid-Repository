@@ -2,7 +2,7 @@ Categories:
   - System
 License: Unknown
 AuthorName: Chialya
-AutoName: SynoCourier
+Name: SynoCourier
 Summary: SMS, Anruflisten und Signal-Backups mit einem Synology-NAS sichern
 Description: |
   Sichert SMS-Nachrichten und Anruflisten sowie Signal-Backups auf einem
