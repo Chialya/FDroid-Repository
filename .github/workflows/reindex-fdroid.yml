@@ -129,9 +129,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: source/fdroid/tmp
-          key: fdroid-apkcache-${{ github.run_id }}
+          key: fdroid-apkcache-v2-${{ github.run_id }}
           restore-keys: |
-            fdroid-apkcache-
+            fdroid-apkcache-v2-
 
       - name: Generate the signed F-Droid repository index
         working-directory: source/fdroid
