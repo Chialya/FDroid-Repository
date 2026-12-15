@@ -1,0 +1,171 @@
+# Einfacher Button für: "ich habe ein altes Release in FDroid-Repository gelöscht,
+# die Version soll auch aus dem F-Droid-Index verschwinden". Löscht ein GitHub-Release
+# allein entfernt die zugehörige APK nicht aus fdroid/repo/ auf gh-pages - dieser Workflow
+# gleicht repo/ mit den noch vorhandenen Releases ab, entfernt verwaiste APKs und baut den
+# Index neu.
+
+name: Reindex F-Droid Repository
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fdroid-repository-publish
+  cancel-in-progress: false
+
+jobs:
+  reindex:
+    name: Verwaiste APKs entfernen und Index neu bauen
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout workflow and configuration
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: source
+          persist-credentials: true
+
+      - name: Checkout GitHub Pages branch
+        uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+          path: pages
+          persist-credentials: true
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android build tools and fdroidserver
+        run: |
+          set -euo pipefail
+          sdkmanager "build-tools;36.0.0"
+          sudo apt-get update
+          sudo apt-get install -y fdroidserver rsync jq
+
+      # Tags folgen dem Schema "<prefix->build-<Nummer>" (Shade: "build-<Nummer>", ohne
+      # eigenes Prefix); die Nummer ist zugleich die Paket-versionCode (siehe CLAUDE_CI.md
+      # der Projekte). Daraus lässt sich der erwartete Dateiname ableiten, ohne die APK
+      # herunterzuladen.
+      - name: Noch vorhandene Releases ermitteln und verwaiste APKs entfernen
+        id: purge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/source/fdroid/repo"
+          if [ -d "$GITHUB_WORKSPACE/pages/fdroid/repo" ]; then
+            rsync -a "$GITHUB_WORKSPACE/pages/fdroid/repo/" "$GITHUB_WORKSPACE/source/fdroid/repo/"
+          fi
+          cd "$GITHUB_WORKSPACE/source/fdroid"
+
+          declare -A KEEP
+          TAGS=$(gh release list --repo Chialya/FDroid-Repository --limit 1000 --json tagName -q '.[].tagName')
+          while IFS= read -r TAG; do
+            [ -n "$TAG" ] || continue
+            case "$TAG" in
+              calculator-inator-build-*)
+                PACKAGE="de.dasuku.calculator_inator"
+                ;;
+              synocourier-build-*)
+                PACKAGE="de.dasuku.synocourier"
+                ;;
+              build-*)
+                PACKAGE="de.dasuku.shade2"
+                ;;
+              *)
+                continue
+                ;;
+            esac
+            N="${TAG##*-}"
+            [[ "$N" =~ ^[0-9]+$ ]] || continue
+            KEEP["${PACKAGE}_${N}.apk"]=1
+          done <<< "$TAGS"
+
+          REMOVED=0
+          for APK in repo/*.apk; do
+            [ -e "$APK" ] || continue
+            BASENAME=$(basename "$APK")
+            case "$BASENAME" in
+              de.dasuku.shade2_*.apk|de.dasuku.synocourier_*.apk|de.dasuku.calculator_inator_*.apk)
+                if [ -z "${KEEP[$BASENAME]:-}" ]; then
+                  echo "Entferne verwaistes APK (Release nicht mehr vorhanden): $BASENAME"
+                  rm -f "$APK"
+                  REMOVED=1
+                fi
+                ;;
+            esac
+          done
+          echo "removed=$REMOVED" >> "$GITHUB_OUTPUT"
+          if [ "$REMOVED" -eq 0 ]; then
+            echo "Keine verwaisten APKs gefunden - alle vorhandenen Releases sind noch im Index."
+          fi
+
+      - name: Prepare the separate F-Droid repository signing key
+        working-directory: source/fdroid
+        env:
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_REPO_SIGNING }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_REPO_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$FDROID_KEYSTORE_BASE64"
+          test -n "$FDROID_KEYSTORE_PASSWORD"
+          printf '%s' "$FDROID_KEYSTORE_BASE64" | base64 --decode > fdroid-repo-signing.jks
+          test -s fdroid-repo-signing.jks
+
+      - name: Cache fdroidserver apkcache
+        uses: actions/cache@v4
+        with:
+          path: source/fdroid/tmp
+          key: fdroid-apkcache-${{ github.run_id }}
+          restore-keys: |
+            fdroid-apkcache-
+
+      - name: Generate the signed F-Droid repository index
+        working-directory: source/fdroid
+        env:
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_REPO_KEYSTORE_PASSWORD }}
+          FDROID_KEY_PASSWORD: ${{ secrets.FDROID_REPO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$FDROID_KEYSTORE_PASSWORD"
+          test -n "$FDROID_KEY_PASSWORD"
+          fdroid update --create-metadata --pretty
+          test -s repo/index.jar
+          jarsigner -verify repo/index.jar
+
+      - name: Publish repository files to GitHub Pages
+        working-directory: pages
+        run: |
+          set -euo pipefail
+          mkdir -p fdroid/repo
+          rsync -a --delete "$GITHUB_WORKSPACE/source/fdroid/repo/" fdroid/repo/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- fdroid/repo
+          if ! git diff --cached --quiet; then
+            git commit -m "Reindex F-Droid repository (verwaiste APKs entfernt)"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin gh-pages
+              git rebase origin/gh-pages
+              if git push origin HEAD:gh-pages; then
+                exit 0
+              fi
+              echo "Push-Konflikt (Versuch $attempt/5), aktualisiere gh-pages erneut."
+              git rebase --abort || true
+            done
+            echo "Veröffentlichung nach fünf Push-Versuchen fehlgeschlagen."
+            exit 1
+          else
+            echo "Keine Änderungen zu veröffentlichen."
+          fi
