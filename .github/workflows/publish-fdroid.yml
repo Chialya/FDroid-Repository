@@ -9,6 +9,11 @@
 # main zurueckzuschreiben - die Aenderung ging bei jedem Lauf verloren (rein kosmetisch, da
 # der echte Index direkt aus der APK gebaut wird, aber fuer Menschen irrefuehrend). Neuer
 # Schritt "Aktualisierte Metadaten auf main committen" behebt das.
+# Nachtrag 15.12.2026: fdroidserver cacht pro-APK-Metadaten (aapt-Auszug) normalerweise in
+# tmp/apkcache, damit unveraenderte APKs beim naechsten "fdroid update" nicht erneut
+# analysiert werden. Da jeder Lauf auf einem frischen Runner startet und dieser Cache nie
+# persistiert wurde, wurden bisher bei JEDEM Lauf ALLE Bestands-APKs neu analysiert, nicht
+# nur die neu hinzukommende. Neuer Schritt "Cache fdroidserver apkcache" behebt das.
 name: Publish F-Droid Repository
 
 on:
@@ -233,6 +238,19 @@ jobs:
           echo "Im Keystore vorhandene Aliase:"
           keytool -list -keystore fdroid-repo-signing.jks -storepass "$FDROID_KEYSTORE_PASSWORD"
           echo "In fdroid/config.yml erwarteter Alias: repokey (Keystore-Alias geprüft)"
+
+      # fdroidserver cacht pro-APK-Metadaten (aapt-Auszug: Icon, Permissions, Signatur) in
+      # tmp/apkcache, damit "fdroid update" unveraenderte APKs beim naechsten Lauf nicht
+      # erneut analysiert. Ohne persistenten Cache startet das bei jedem Workflow-Lauf von
+      # Null - restore-keys greift auf den letzten passenden Cache-Stand zurueck, auch wenn
+      # der exakte Schluessel (mit der Run-ID) noch nie gespeichert wurde.
+      - name: Cache fdroidserver apkcache
+        uses: actions/cache@v4
+        with:
+          path: source/fdroid/tmp
+          key: fdroid-apkcache-${{ github.run_id }}
+          restore-keys: |
+            fdroid-apkcache-
 
       - name: Generate the signed F-Droid repository index
         working-directory: source/fdroid
