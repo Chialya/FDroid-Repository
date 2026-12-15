@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797338572000,
+    "timestamp": 1797366522000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -24,7 +24,7 @@
       "name": "Calculator-inator",
       "sourceCode": "https://github.com/Chialya/Calculator-inator",
       "summary": "Taschenrechner mit Einheiten- und Waehrungsumrechner",
-      "added": 1797332035000,
+      "added": 1797338571000,
       "packageName": "de.dasuku.calculator_inator",
       "lastUpdated": 1797338571000
     },
@@ -86,30 +86,6 @@
         ],
         "versionCode": 50,
         "versionName": "Build 50 (15.12.2026 13:38)"
-      },
-      {
-        "added": 1797332035000,
-        "apkName": "de.dasuku.calculator_inator_45.apk",
-        "hash": "80c5e755ed67657984ac30e7c6f28eff8ba3710fd100bc67fdeb096a1738dc3d",
-        "hashType": "sha256",
-        "minSdkVersion": 21,
-        "packageName": "de.dasuku.calculator_inator",
-        "sig": "b967a917743d6e207cfc53232234516f",
-        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
-        "size": 4764102,
-        "targetSdkVersion": 33,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ],
-          [
-            "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 45,
-        "versionName": "Build 45 (15.12.2026 11:49)"
       }
     ],
     "de.dasuku.shade2": [
