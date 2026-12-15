@@ -147,16 +147,30 @@ jobs:
           set -euo pipefail
           test -n "$FDROID_KEYSTORE_PASSWORD"
           test -n "$FDROID_KEY_PASSWORD"
-          # App-Store-Icons aus dem versionierten Quellenverzeichnis in die F-Droid-Repo-Struktur übernehmen.
-          for PACKAGE in de.dasuku.shade2 de.dasuku.synocourier de.dasuku.calculator_inator; do
-            ICON="icons/${PACKAGE}/en-US/icon.png"
-            test -s "$ICON" || { echo "App-Icon fehlt: $ICON"; exit 1; }
+          # Optionale, paketbezogene Icons übernehmen. Ohne Zusatzdatei verwendet fdroidserver
+          # automatisch das Icon aus der APK. Neue Apps benötigen hier keine Workflow-Anpassung.
+          shopt -s nullglob
+          for ICON in icons/*/en-US/icon.png; do
+            [ -s "$ICON" ] || continue
+            PACKAGE=$(basename "$(dirname "$(dirname "$ICON")")")
             mkdir -p "repo/${PACKAGE}/en-US"
             cp "$ICON" "repo/${PACKAGE}/en-US/icon.png"
+            echo "Zusatz-Icon übernommen: $PACKAGE"
           done
           fdroid update --create-metadata --pretty --verbose
           test -s repo/index.jar
           jarsigner -verify repo/index.jar
+          # Sicherstellen, dass jedes APK mit einem Icon im F-Droid-Index vertreten ist.
+          for APK in repo/*.apk; do
+            [ -e "$APK" ] || continue
+            BASENAME=$(basename "$APK")
+            PACKAGE="${BASENAME%_*}"
+            jq -e --arg package "$PACKAGE" '.apps[] | select(.packageName == $package) | (.icon != null and .icon != "")' repo/index-v1.json >/dev/null || {
+              echo "FEHLER: Für $PACKAGE wurde kein Icon in index-v1.json erzeugt."
+              exit 1
+            }
+            echo "Icon im Index bestätigt: $PACKAGE"
+          done
 
       - name: Publish repository files to GitHub Pages
         working-directory: pages
