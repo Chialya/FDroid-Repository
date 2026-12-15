@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797332036000,
+    "timestamp": 1797338572000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -17,8 +17,8 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "Build 45 (15.12.2026 11:49)",
-      "suggestedVersionCode": "45",
+      "suggestedVersionName": "Build 50 (15.12.2026 13:38)",
+      "suggestedVersionCode": "50",
       "description": "Calculator-inator ist ein Android-Taschenrechner mit zusaetzlichem\nEinheitenumrechner und Waehrungsumrechner (Wechselkurse ueber Frankfurter).\nFork des urspruenglichen, seit 2023 nicht mehr weiterentwickelten\nCalculator-inator-Projekts.\n",
       "license": "GPL-3.0-only",
       "name": "Calculator-inator",
@@ -26,7 +26,7 @@
       "summary": "Taschenrechner mit Einheiten- und Waehrungsumrechner",
       "added": 1797332035000,
       "packageName": "de.dasuku.calculator_inator",
-      "lastUpdated": 1797332035000
+      "lastUpdated": 1797338571000
     },
     {
       "authorName": "Chialya",
@@ -54,19 +54,39 @@
       "suggestedVersionCode": "319",
       "description": "Sichert SMS-Nachrichten und Anruflisten sowie Signal-Backups auf einem\nSynology-NAS. Unterst\u00fctzt die Wiederherstellung der gesicherten Daten.\n",
       "license": "Unknown",
+      "name": "SynoCourier",
       "summary": "SMS, Anruflisten und Signal-Backups mit einem Synology-NAS sichern",
       "added": 1797229912000,
       "packageName": "de.dasuku.synocourier",
-      "lastUpdated": 1797229912000,
-      "localized": {
-        "en-US": {
-          "name": "SynoCourier"
-        }
-      }
+      "lastUpdated": 1797229912000
     }
   ],
   "packages": {
     "de.dasuku.calculator_inator": [
+      {
+        "added": 1797338571000,
+        "apkName": "de.dasuku.calculator_inator_50.apk",
+        "hash": "4e54ce01f687b16173f9969f9bdcd13c02eaf1c5391cdb2d72c1a7a36fbc4930",
+        "hashType": "sha256",
+        "minSdkVersion": 21,
+        "packageName": "de.dasuku.calculator_inator",
+        "sig": "b967a917743d6e207cfc53232234516f",
+        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
+        "size": 4764099,
+        "targetSdkVersion": 33,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 50,
+        "versionName": "Build 50 (15.12.2026 13:38)"
+      },
       {
         "added": 1797332035000,
         "apkName": "de.dasuku.calculator_inator_45.apk",

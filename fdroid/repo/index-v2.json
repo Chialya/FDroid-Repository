@@ -14,7 +14,7 @@
       }
     },
     "address": "https://chialya.github.io/FDroid-Repository/fdroid/repo",
-    "timestamp": 1797332036000,
+    "timestamp": 1797338572000,
     "categories": {
       "System": {
         "name": {
@@ -30,7 +30,7 @@
         "categories": [
           "System"
         ],
-        "lastUpdated": 1797332035000,
+        "lastUpdated": 1797338571000,
         "license": "GPL-3.0-only",
         "sourceCode": "https://github.com/Chialya/Calculator-inator",
         "authorName": "Chialya",
@@ -46,6 +46,35 @@
         "preferredSigner": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
       },
       "versions": {
+        "4e54ce01f687b16173f9969f9bdcd13c02eaf1c5391cdb2d72c1a7a36fbc4930": {
+          "added": 1797338571000,
+          "file": {
+            "name": "/de.dasuku.calculator_inator_50.apk",
+            "sha256": "4e54ce01f687b16173f9969f9bdcd13c02eaf1c5391cdb2d72c1a7a36fbc4930",
+            "size": 4764099
+          },
+          "manifest": {
+            "versionName": "Build 50 (15.12.2026 13:38)",
+            "versionCode": 50,
+            "usesSdk": {
+              "minSdkVersion": 21,
+              "targetSdkVersion": 33
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
         "80c5e755ed67657984ac30e7c6f28eff8ba3710fd100bc67fdeb096a1738dc3d": {
           "added": 1797332035000,
           "file": {
