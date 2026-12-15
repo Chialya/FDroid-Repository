@@ -4,6 +4,11 @@
 # Nachtrag 15.12.2026: Calculator-inator hat die App-ID gewechselt
 # (com.inator.calculator -> de.dasuku.calculator_inator), Paket-ID und Metadatendatei
 # hier entsprechend nachgezogen.
+# Nachtrag 15.12.2026: Der Schritt "Download and verify..." aktualisierte CurrentVersion/
+# CurrentVersionCode bisher nur in seiner lokalen Checkout-Kopie (source/), ohne das je nach
+# main zurueckzuschreiben - die Aenderung ging bei jedem Lauf verloren (rein kosmetisch, da
+# der echte Index direkt aus der APK gebaut wird, aber fuer Menschen irrefuehrend). Neuer
+# Schritt "Aktualisierte Metadaten auf main committen" behebt das.
 name: Publish F-Droid Repository
 
 on:
@@ -70,6 +75,7 @@ jobs:
           sudo apt-get install -y fdroidserver rsync jq
 
       - name: Download and verify the APK from the app release
+        id: fetch_apk
         env:
           GH_TOKEN: ${{ github.token }}
           DISPATCH_TAG: ${{ github.event.client_payload.tag }}
@@ -177,6 +183,41 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/source/fdroid/repo"
           cp "$APK" "$GITHUB_WORKSPACE/source/fdroid/repo/${PACKAGE_NAME}_${VERSION_CODE}.apk"
           echo "Veröffentliche $APP_NAME $VERSION_NAME (Build $VERSION_CODE) aus Release $TAG."
+
+          echo "app_name=$APP_NAME" >> "$GITHUB_OUTPUT"
+          echo "metadata_file=$METADATA_FILE" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+
+      # Der vorige Schritt aendert die Metadatendatei nur in diesem Checkout (source/, von
+      # "main" ausgecheckt); ohne diesen Schritt ginge die Aenderung beim Aufraeumen des
+      # Runners verloren und main bliebe bei den alten CurrentVersion/CurrentVersionCode-
+      # Werten stehen (rein kosmetisch, da der eigentliche Index unten direkt aus der APK
+      # gebaut wird - aber fuer Menschen, die main lesen, irrefuehrend).
+      - name: Aktualisierte Metadaten auf main committen
+        working-directory: source
+        run: |
+          set -euo pipefail
+          METADATA_PATH="fdroid/metadata/${{ steps.fetch_apk.outputs.metadata_file }}"
+          if git diff --quiet -- "$METADATA_PATH"; then
+            echo "Keine Aenderung an $METADATA_PATH noetig."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$METADATA_PATH"
+          git commit -m "${{ steps.fetch_apk.outputs.app_name }}: CurrentVersion auf ${{ steps.fetch_apk.outputs.version_name }} (${{ steps.fetch_apk.outputs.version_code }}) aktualisiert"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push-Konflikt (Versuch $attempt/5), aktualisiere main erneut."
+            git rebase --abort || true
+          done
+          echo "Zurueckschreiben der Metadaten nach fuenf Push-Versuchen fehlgeschlagen."
+          exit 1
 
       - name: Prepare the separate F-Droid repository signing key
         working-directory: source/fdroid
