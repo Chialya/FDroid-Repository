@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797372634000,
+    "timestamp": 1797373337000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -26,7 +26,12 @@
       "summary": "Taschenrechner mit Einheiten- und Waehrungsumrechner",
       "added": 1797338571000,
       "packageName": "de.dasuku.calculator_inator",
-      "lastUpdated": 1797338571000
+      "lastUpdated": 1797338571000,
+      "localized": {
+        "en-US": {
+          "icon": "icon_L3HzCBklR4yI9_kyFUFC-55CL5XQT1p-j_5ilqb4OBA=.png"
+        }
+      }
     },
     {
       "authorName": "Chialya",
@@ -43,7 +48,12 @@
       "summary": "Schlanker, werbefreier Android-Launcher",
       "added": 1797230696000,
       "packageName": "de.dasuku.shade2",
-      "lastUpdated": 1797230696000
+      "lastUpdated": 1797230696000,
+      "localized": {
+        "en-US": {
+          "icon": "icon_i5cNCKLb31i16W4wZWzGnUNA49EckmEHlc8LOpbHVlQ=.png"
+        }
+      }
     },
     {
       "authorName": "Chialya",
@@ -58,7 +68,12 @@
       "summary": "SMS, Anruflisten und Signal-Backups mit einem Synology-NAS sichern",
       "added": 1797229912000,
       "packageName": "de.dasuku.synocourier",
-      "lastUpdated": 1797229912000
+      "lastUpdated": 1797229912000,
+      "localized": {
+        "en-US": {
+          "icon": "icon_P7BIdgN_K5OTwGxESyjceXpPv9APn_5d32PoJgLad1Q=.png"
+        }
+      }
     }
   ],
   "packages": {

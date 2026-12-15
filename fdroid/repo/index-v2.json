@@ -14,7 +14,7 @@
       }
     },
     "address": "https://chialya.github.io/FDroid-Repository/fdroid/repo",
-    "timestamp": 1797372634000,
+    "timestamp": 1797373337000,
     "categories": {
       "System": {
         "name": {
@@ -42,6 +42,13 @@
         },
         "description": {
           "en-US": "Calculator-inator ist ein Android-Taschenrechner mit zusaetzlichem\nEinheitenumrechner und Waehrungsumrechner (Wechselkurse ueber Frankfurter).\nFork des urspruenglichen, seit 2023 nicht mehr weiterentwickelten\nCalculator-inator-Projekts.\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/de.dasuku.calculator_inator/en-US/icon_L3HzCBklR4yI9_kyFUFC-55CL5XQT1p-j_5ilqb4OBA=.png",
+            "sha256": "2f71f3081925478c88f7f932154142fb9e422f95d04f5a7e8ffe6296a6f83810",
+            "size": 10644
+          }
         },
         "preferredSigner": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
       },
@@ -96,6 +103,13 @@
         },
         "description": {
           "en-US": "Shade Launcher 2 ist ein schlanker, werbefreier Android-Launcher,\nbasierend auf Google's Launcher3 und dem urspruenglichen Shade Launcher."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/de.dasuku.shade2/en-US/icon_i5cNCKLb31i16W4wZWzGnUNA49EckmEHlc8LOpbHVlQ=.png",
+            "sha256": "8b970d08a2dbdf58b5e96e30656cc69d4340e3d11c92610795cf0b3a96c75654",
+            "size": 9623
+          }
         },
         "preferredSigner": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
       },
@@ -177,6 +191,13 @@
         },
         "description": {
           "en-US": "Sichert SMS-Nachrichten und Anruflisten sowie Signal-Backups auf einem\nSynology-NAS. Unterstützt die Wiederherstellung der gesicherten Daten.\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/de.dasuku.synocourier/en-US/icon_P7BIdgN_K5OTwGxESyjceXpPv9APn_5d32PoJgLad1Q=.png",
+            "sha256": "3fb04876037f2b9393c06c444b28dc797a4fbfd00f9ffe5ddf63e82602da7754",
+            "size": 60340
+          }
         },
         "preferredSigner": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
       },
