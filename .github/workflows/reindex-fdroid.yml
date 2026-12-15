@@ -15,6 +15,7 @@ on:
       - main
     paths:
       - 'fdroid/icons/**'
+      - '.github/workflows/reindex-fdroid.yml'
 
 permissions:
   contents: write
