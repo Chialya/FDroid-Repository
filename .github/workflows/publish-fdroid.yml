@@ -1,6 +1,9 @@
 # Einmaliger, expliziter Veröffentlichungsstart über Commit-Nachricht [run-fdroid] TAG.
 # Nachtrag: calculator-inator-build-35 war bereits veröffentlicht, bevor dieser Workflow
 # den Dispatch-Typ kannte; dieser Commit stößt die Indexierung dafür manuell an.
+# Nachtrag 15.12.2026: Calculator-inator hat die App-ID gewechselt
+# (com.inator.calculator -> de.dasuku.calculator_inator), Paket-ID und Metadatendatei
+# hier entsprechend nachgezogen.
 name: Publish F-Droid Repository
 
 on:
@@ -93,8 +96,8 @@ jobs:
                 ;;
               calculator-inator-apk-ready)
                 APP_NAME="Calculator-inator"
-                PACKAGE_NAME_EXPECTED="com.inator.calculator"
-                METADATA_FILE="com.inator.calculator.yml"
+                PACKAGE_NAME_EXPECTED="de.dasuku.calculator_inator"
+                METADATA_FILE="de.dasuku.calculator_inator.yml"
                 ;;
               *)
                 echo "Unbekannter Dispatch-Typ: $DISPATCH_TYPE"
@@ -113,8 +116,8 @@ jobs:
           case "$TAG" in
             calculator-inator-build-*)
               APP_NAME="Calculator-inator"
-              PACKAGE_NAME_EXPECTED="com.inator.calculator"
-              METADATA_FILE="com.inator.calculator.yml"
+              PACKAGE_NAME_EXPECTED="de.dasuku.calculator_inator"
+              METADATA_FILE="de.dasuku.calculator_inator.yml"
               ;;
             synocourier-build-*)
               APP_NAME="SynoCourier"
