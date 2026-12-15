@@ -1,0 +1,15 @@
+Categories:
+  - System
+License: GPL-3.0-only
+AuthorName: Chialya
+SourceCode: https://github.com/Chialya/Calculator-inator
+Name: Calculator-inator
+Summary: Taschenrechner mit Einheiten- und Waehrungsumrechner
+Description: |
+  Calculator-inator ist ein Android-Taschenrechner mit zusaetzlichem
+  Einheitenumrechner und Waehrungsumrechner (Wechselkurse ueber Frankfurter).
+  Fork des urspruenglichen, seit 2023 nicht mehr weiterentwickelten
+  Calculator-inator-Projekts.
+CurrentVersion: 1.3.0
+CurrentVersionCode: 7
+UpdateCheckMode: Static
