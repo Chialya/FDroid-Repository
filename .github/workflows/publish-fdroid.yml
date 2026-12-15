@@ -14,6 +14,11 @@
 # analysiert werden. Da jeder Lauf auf einem frischen Runner startet und dieser Cache nie
 # persistiert wurde, wurden bisher bei JEDEM Lauf ALLE Bestands-APKs neu analysiert, nicht
 # nur die neu hinzukommende. Neuer Schritt "Cache fdroidserver apkcache" behebt das.
+# Nachtrag 15.12.2026: Keine der veroeffentlichten Apps hatte ein Icon im Index
+# (index-v1.json ohne "icon"-Feld bei allen dreien) - vermutlich fehlte Pillow (python3-pil)
+# fuer die Icon-Grössenanpassung, sodass fdroidserver das stillschweigend uebersprungen hat,
+# waehrend der uebrige Lauf (Permissions etc. via aapt/androguard) weiter gruen blieb.
+# python3-pil jetzt explizit installiert, --verbose fuer bessere Diagnose beim naechsten Lauf.
 name: Publish F-Droid Repository
 
 on:
@@ -77,7 +82,7 @@ jobs:
           set -euo pipefail
           sdkmanager "build-tools;36.0.0"
           sudo apt-get update
-          sudo apt-get install -y fdroidserver rsync jq
+          sudo apt-get install -y fdroidserver python3-pil rsync jq
 
       - name: Download and verify the APK from the app release
         id: fetch_apk
@@ -269,7 +274,7 @@ jobs:
           if [ -d "$GITHUB_WORKSPACE/pages/repo" ]; then
             rsync -a "$GITHUB_WORKSPACE/pages/repo/" repo/
           fi
-          fdroid update --create-metadata --pretty
+          fdroid update --create-metadata --pretty --verbose
           test -s repo/index.jar
           jarsigner -verify repo/index.jar
 
