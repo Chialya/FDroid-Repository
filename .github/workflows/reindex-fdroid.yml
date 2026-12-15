@@ -5,6 +5,8 @@
 # Index neu.
 # Nachtrag 15.12.2026: python3-pil wie in publish-fdroid.yml ergänzt (vermuteter Grund für
 # fehlende App-Icons im Index) + --verbose zur Diagnose.
+# Nachtrag 2 15.12.2026: sdkmanager-Lizenzen automatisch akzeptieren - der Lauf hing zuvor
+# endlos bei der interaktiven Lizenzabfrage (CI hat kein Terminal).
 
 name: Reindex F-Droid Repository
 
@@ -56,6 +58,7 @@ jobs:
       - name: Install Android build tools and fdroidserver
         run: |
           set -euo pipefail
+          yes | sdkmanager --licenses || true
           sdkmanager "build-tools;36.0.0"
           sudo apt-get update
           sudo apt-get install -y fdroidserver python3-pil rsync jq
