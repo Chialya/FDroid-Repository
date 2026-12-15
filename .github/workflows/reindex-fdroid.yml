@@ -3,6 +3,8 @@
 # allein entfernt die zugehörige APK nicht aus fdroid/repo/ auf gh-pages - dieser Workflow
 # gleicht repo/ mit den noch vorhandenen Releases ab, entfernt verwaiste APKs und baut den
 # Index neu.
+# Nachtrag 15.12.2026: python3-pil wie in publish-fdroid.yml ergänzt (vermuteter Grund für
+# fehlende App-Icons im Index) + --verbose zur Diagnose.
 
 name: Reindex F-Droid Repository
 
@@ -51,7 +53,7 @@ jobs:
           set -euo pipefail
           sdkmanager "build-tools;36.0.0"
           sudo apt-get update
-          sudo apt-get install -y fdroidserver rsync jq
+          sudo apt-get install -y fdroidserver python3-pil rsync jq
 
       # Tags folgen dem Schema "<prefix->build-<Nummer>" (Shade: "build-<Nummer>", ohne
       # eigenes Prefix); die Nummer ist zugleich die Paket-versionCode (siehe CLAUDE_CI.md
@@ -140,7 +142,7 @@ jobs:
           set -euo pipefail
           test -n "$FDROID_KEYSTORE_PASSWORD"
           test -n "$FDROID_KEY_PASSWORD"
-          fdroid update --create-metadata --pretty
+          fdroid update --create-metadata --pretty --verbose
           test -s repo/index.jar
           jarsigner -verify repo/index.jar
 
