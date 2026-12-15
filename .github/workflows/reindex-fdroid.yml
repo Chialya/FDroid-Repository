@@ -10,6 +10,11 @@ name: Reindex F-Droid Repository
 
 on:
   workflow_dispatch: {}
+  push:
+    branches:
+      - main
+    paths:
+      - 'fdroid/icons/**'
 
 permissions:
   contents: write
@@ -142,6 +147,13 @@ jobs:
           set -euo pipefail
           test -n "$FDROID_KEYSTORE_PASSWORD"
           test -n "$FDROID_KEY_PASSWORD"
+          # App-Store-Icons aus dem versionierten Quellenverzeichnis in die F-Droid-Repo-Struktur übernehmen.
+          for PACKAGE in de.dasuku.shade2 de.dasuku.synocourier de.dasuku.calculator_inator; do
+            ICON="icons/${PACKAGE}/en-US/icon.png"
+            test -s "$ICON" || { echo "App-Icon fehlt: $ICON"; exit 1; }
+            mkdir -p "repo/${PACKAGE}/en-US"
+            cp "$ICON" "repo/${PACKAGE}/en-US/icon.png"
+          done
           fdroid update --create-metadata --pretty --verbose
           test -s repo/index.jar
           jarsigner -verify repo/index.jar
