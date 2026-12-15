@@ -6,10 +6,11 @@
   "commandLine": [
     "/usr/bin/fdroid update",
     "--create-metadata",
-    "--pretty"
+    "--pretty",
+    "--verbose"
   ],
   "disabled": [],
-  "endTimestamp": 1797366525697,
+  "endTimestamp": 1797369027093,
   "failedBuilds": {},
   "jarsigner": "/usr/lib/jvm/default-java/bin/jarsigner",
   "keytool": "/usr/lib/jvm/default-java/bin/keytool",
@@ -24,14 +25,14 @@
   ],
   "noUpdateCheck": [],
   "stages": {
-    "delete_disabled_builds": 1797366520173,
-    "index.make repo": 1797366522224,
-    "prepare_apps repo": 1797366522223,
-    "process_apks": 1797366520174,
-    "read_added_date_from_all_apks": 1797366522223,
-    "remove_apks": 1797366522223,
-    "scan_repo_files": 1797366522222
+    "delete_disabled_builds": 1797369022761,
+    "index.make repo": 1797369024410,
+    "prepare_apps repo": 1797369024409,
+    "process_apks": 1797369022761,
+    "read_added_date_from_all_apks": 1797369024408,
+    "remove_apks": 1797369024408,
+    "scan_repo_files": 1797369024407
   },
-  "startTimestamp": 1797366519000,
+  "startTimestamp": 1797369022000,
   "subcommand": "update"
 }
