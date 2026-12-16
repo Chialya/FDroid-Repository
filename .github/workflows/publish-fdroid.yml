@@ -81,6 +81,8 @@ jobs:
       - name: Set up Android SDK tools
         uses: android-actions/setup-android@v3
         with:
+          # "tools" ist ein veraltetes SDK-Paket und verursacht einen sdkmanager-Fehler.
+          packages: platform-tools
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
 
@@ -92,8 +94,6 @@ jobs:
         with:
           path: |
             ${{ env.ANDROID_HOME }}/build-tools/36.0.0
-            ${{ env.ANDROID_HOME }}/platform-tools
-            ${{ env.ANDROID_HOME }}/licenses
           key: ${{ runner.os }}-fdroid-android-sdk-bt36-v1
 
       - name: Android Build-Tools bei Cache-Miss installieren
@@ -101,9 +101,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          set +o pipefail
-          yes | sdkmanager --licenses
-          yes | sdkmanager "platform-tools" "build-tools;36.0.0"
+          sdkmanager "build-tools;36.0.0"
 
       - name: Android Build-Tools zu PATH hinzufügen
         run: |
