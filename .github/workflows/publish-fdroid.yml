@@ -75,14 +75,22 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: platform-tools
+          packages: platform-tools build-tools;36.0.0
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
 
-      - name: Install Android build tools and fdroidserver
+      - name: Install fdroidserver and supporting tools
+        timeout-minutes: 10
         run: |
           set -euo pipefail
-          sdkmanager "build-tools;36.0.0"
-          sudo apt-get update
-          sudo apt-get install -y fdroidserver python3-pil rsync jq
+          echo "::group::Update apt package lists"
+          sudo apt-get update -o Acquire::Retries=3
+          echo "::endgroup::"
+          echo "::group::Install fdroidserver and supporting tools"
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends fdroidserver python3-pil rsync jq
+          echo "::endgroup::"
+          fdroid --version
+          aapt version
 
       - name: Download and verify the APK from the app release
         id: fetch_apk
