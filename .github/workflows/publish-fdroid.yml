@@ -14,6 +14,12 @@
 # analysiert werden. Da jeder Lauf auf einem frischen Runner startet und dieser Cache nie
 # persistiert wurde, wurden bisher bei JEDEM Lauf ALLE Bestands-APKs neu analysiert, nicht
 # nur die neu hinzukommende. Neuer Schritt "Cache fdroidserver apkcache" behebt das.
+# Nachtrag 16.12.2026: Build 34 scheiterte nach erfolgreicher fdroidserver-Installation,
+# weil aapt nicht im PATH lag. Der Workflow fuegt nun build-tools/36.0.0 explizit hinzu
+# und prueft aapt direkt ueber den SDK-Pfad. Android Build-Tools/Platform-Tools/Lizenzen
+# werden ausserdem mit actions/cache zwischen frischen Runnern wiederverwendet.
+# fdroidserver selbst wird weiterhin pro Runner installiert; ein dauerhafter Runner oder
+# eigener Container waere fuer dieses kleine Repo unverhaeltnismaessig.
 # Nachtrag 15.12.2026: Keine der veroeffentlichten Apps hatte ein Icon im Index
 # (index-v1.json ohne "icon"-Feld bei allen dreien) - vermutlich fehlte Pillow (python3-pil)
 # fuer die Icon-Grössenanpassung, sodass fdroidserver das stillschweigend uebersprungen hat,
