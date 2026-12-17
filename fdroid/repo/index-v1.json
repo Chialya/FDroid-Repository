@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797510474000,
+    "timestamp": 1797515181000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -17,8 +17,8 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "Build 304 (17.12.2026 13:23)",
-      "suggestedVersionCode": "304",
+      "suggestedVersionName": "Build 305 (17.12.2026 14:43)",
+      "suggestedVersionCode": "305",
       "description": "Calculator-inator ist ein Android-Taschenrechner mit zusaetzlichem\nEinheitenumrechner und Waehrungsumrechner (Wechselkurse ueber Frankfurter).\nFork des urspruenglichen, seit 2023 nicht mehr weiterentwickelten\nCalculator-inator-Projekts.\n",
       "license": "GPL-3.0-only",
       "name": "Calculator-inator",
@@ -26,7 +26,7 @@
       "summary": "Taschenrechner mit Einheiten- und Waehrungsumrechner",
       "added": 1797338571000,
       "packageName": "de.dasuku.calculator_inator",
-      "lastUpdated": 1797510473000,
+      "lastUpdated": 1797515180000,
       "localized": {
         "en-US": {
           "icon": "icon_L3HzCBklR4yI9_kyFUFC-55CL5XQT1p-j_5ilqb4OBA=.png"
@@ -78,6 +78,30 @@
   ],
   "packages": {
     "de.dasuku.calculator_inator": [
+      {
+        "added": 1797515180000,
+        "apkName": "de.dasuku.calculator_inator_305.apk",
+        "hash": "99ccf2fc76b119d3541fe6ebbb23e8aa0cc43e9a14bfe9f24ab7e2c430010369",
+        "hashType": "sha256",
+        "minSdkVersion": 36,
+        "packageName": "de.dasuku.calculator_inator",
+        "sig": "b967a917743d6e207cfc53232234516f",
+        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
+        "size": 4292363,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 305,
+        "versionName": "Build 305 (17.12.2026 14:43)"
+      },
       {
         "added": 1797510473000,
         "apkName": "de.dasuku.calculator_inator_304.apk",
