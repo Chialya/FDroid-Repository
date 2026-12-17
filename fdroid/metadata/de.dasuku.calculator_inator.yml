@@ -10,6 +10,6 @@ Description: |
   Einheitenumrechner und Waehrungsumrechner (Wechselkurse ueber Frankfurter).
   Fork des urspruenglichen, seit 2023 nicht mehr weiterentwickelten
   Calculator-inator-Projekts.
-CurrentVersion: Build 304 (17.12.2026 13:23)
-CurrentVersionCode: 304
+CurrentVersion: Build 305 (17.12.2026 14:43)
+CurrentVersionCode: 305
 UpdateCheckMode: Static
