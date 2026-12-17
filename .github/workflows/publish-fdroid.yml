@@ -296,6 +296,20 @@ jobs:
           restore-keys: |
             fdroid-apkcache-v2-
 
+      # Texte und Screenshots von Calculator-inator kommen aus dessen main-Branch
+      # (fastlane/metadata/android). fdroidserver liest sie aus fdroid/metadata/<App-ID>/<Sprache>/.
+      - name: Calculator-inator Texte und Screenshots aus main holen
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/calculator-inator"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/Chialya/Calculator-inator "$SRC"
+          git -C "$SRC" sparse-checkout set fastlane/metadata/android
+          DEST="$GITHUB_WORKSPACE/source/fdroid/metadata/de.dasuku.calculator_inator"
+          rm -rf "$DEST"
+          mkdir -p "$DEST"
+          cp -r "$SRC/fastlane/metadata/android/." "$DEST/"
+          ls -R "$DEST"
+
       - name: Generate the signed F-Droid repository index
         working-directory: source/fdroid
         env:
@@ -313,6 +327,8 @@ jobs:
           if [ -d "$GITHUB_WORKSPACE/pages/repo" ]; then
             rsync -a "$GITHUB_WORKSPACE/pages/repo/" repo/
           fi
+          # Alte Calculator-inator-Screenshots entfernen; fdroid update kopiert die aktuellen neu.
+          rm -rf repo/de.dasuku.calculator_inator/*/phoneScreenshots
           # App-Store-Icons aus dem versionierten Quellenverzeichnis in die F-Droid-Repo-Struktur übernehmen.
           for PACKAGE in de.dasuku.shade2 de.dasuku.synocourier de.dasuku.calculator_inator; do
             ICON="icons/${PACKAGE}/en-US/icon.png"
