@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797515181000,
+    "timestamp": 1797525025000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -17,19 +17,39 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "Build 305 (17.12.2026 14:43)",
-      "suggestedVersionCode": "305",
-      "description": "Calculator-inator ist ein Android-Taschenrechner mit zusaetzlichem\nEinheitenumrechner und Waehrungsumrechner (Wechselkurse ueber Frankfurter).\nFork des urspruenglichen, seit 2023 nicht mehr weiterentwickelten\nCalculator-inator-Projekts.\n",
+      "suggestedVersionName": "Build 310 (17.12.2026 17:25)",
+      "suggestedVersionCode": "310",
       "license": "GPL-3.0-only",
       "name": "Calculator-inator",
       "sourceCode": "https://github.com/Chialya/Calculator-inator",
-      "summary": "Taschenrechner mit Einheiten- und Waehrungsumrechner",
       "added": 1797338571000,
       "packageName": "de.dasuku.calculator_inator",
-      "lastUpdated": 1797515180000,
+      "lastUpdated": 1797525021000,
       "localized": {
+        "de": {
+          "description": "<i>Calculator-inator</i> ist ein freier Taschenrechner mit Einheiten- und W\u00e4hrungsumrechner f\u00fcr Android 16 und neuer. Die App ist eine modernisierte Weiterentwicklung des urspr\u00fcnglichen Calculator-inator.\n\n<b>Rechner</b>\n<ul>\n<li>Einfacher und wissenschaftlicher Modus: Potenzen, Wurzeln, Fakult\u00e4t, Logarithmen, Winkelfunktionen (Grad/Bogenma\u00df), \u03c0 und e</li>\n<li>Ergebnis schon w\u00e4hrend der Eingabe, Verlauf nach Datum, L\u00f6schen per Wischen</li>\n<li>Lange Zahlen gut lesbar: Perioden mit \u00dcberstrich, wissenschaftliche Schreibweise (\u00d7 10\u207f), einstellbare Anzeigegenauigkeit (kurz, normal, maximal)</li>\n<li>Widget f\u00fcr den Startbildschirm</li>\n</ul>\n\n<b>Einheitenumrechner</b>\nL\u00e4nge, Fl\u00e4che, Masse, Geschwindigkeit, Druck, Daten, Volumen, Zeit, Temperatur und Winkel.\n\n<b>W\u00e4hrungsrechner</b>\nWechselkurse \u00fcber die quelloffene Frankfurter-API (Daten der Europ\u00e4ischen Zentralbank). Kurse werden nur auf Tippen auf \u201eAktualisieren\u201c geladen und bleiben offline verf\u00fcgbar.\n\n<b>Design</b>\nWahlweise klassisches Legacy-Design oder Material 3 mit dynamischen Farben, hell und dunkel.\n\n<b>Datenschutz</b>\nKeine Werbung, kein Tracking, keine Google-Dienste.\n",
+          "summary": "Rechner, Einheiten- & W\u00e4hrungsumrechner \u2013 offline, ohne Werbung und Tracking"
+        },
         "en-US": {
-          "icon": "icon_L3HzCBklR4yI9_kyFUFC-55CL5XQT1p-j_5ilqb4OBA=.png"
+          "description": "<i>Calculator-inator</i> is a free calculator and unit/currency converter for Android 16 and newer. It is a modernised fork of the original Calculator-inator.\n\n<b>Calculator</b>\n<ul>\n<li>Basic and scientific mode: powers, roots, factorial, logarithms, trigonometric functions (degrees/radians), \u03c0 and e</li>\n<li>Live result while typing, history grouped by date, swipe to delete</li>\n<li>Readable long numbers: repeating decimals with an overline, scientific notation (\u00d7 10\u207f), adjustable display precision (short, normal, maximum)</li>\n<li>Home screen widget</li>\n</ul>\n\n<b>Unit converter</b>\nLength, area, mass, speed, pressure, data, volume, time, temperature and angle.\n\n<b>Currency converter</b>\nExchange rates from the open-source Frankfurter API (European Central Bank data). Rates are only fetched when you tap \"Update\" and stay available offline.\n\n<b>Design</b>\nChoose between the classic Legacy look and Material 3 with dynamic colours, light and dark mode.\n\n<b>Privacy</b>\nNo ads, no tracking, no Google services.\n",
+          "featureGraphic": "featureGraphic_Yi0gh_wFgCsWTbKRW_ul8H47nzb0wsM6LFGIkx-S-8I=.png",
+          "icon": "icon_L3HzCBklR4yI9_kyFUFC-55CL5XQT1p-j_5ilqb4OBA=.png",
+          "phoneScreenshots": [
+            "01.png",
+            "02.png",
+            "03.png",
+            "04.png",
+            "05.png",
+            "06.png",
+            "07.png",
+            "08.png",
+            "09.png",
+            "10.png",
+            "11.png",
+            "12.png",
+            "13.png"
+          ],
+          "summary": "Calculator, unit and currency converter \u2013 offline, no ads, no tracking"
         }
       }
     },
@@ -78,6 +98,30 @@
   ],
   "packages": {
     "de.dasuku.calculator_inator": [
+      {
+        "added": 1797525021000,
+        "apkName": "de.dasuku.calculator_inator_310.apk",
+        "hash": "4bbdd4f68ab55dd5c8e1a44f5da7f28a1c7d4140b7b2046d3e131318ef086142",
+        "hashType": "sha256",
+        "minSdkVersion": 36,
+        "packageName": "de.dasuku.calculator_inator",
+        "sig": "b967a917743d6e207cfc53232234516f",
+        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
+        "size": 4293307,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 310,
+        "versionName": "Build 310 (17.12.2026 17:25)"
+      },
       {
         "added": 1797515180000,
         "apkName": "de.dasuku.calculator_inator_305.apk",
