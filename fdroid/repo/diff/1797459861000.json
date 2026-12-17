@@ -1,0 +1,43 @@
+{
+  "repo": {
+    "timestamp": 1797510474000
+  },
+  "packages": {
+    "de.dasuku.calculator_inator": {
+      "metadata": {
+        "lastUpdated": 1797510473000
+      },
+      "versions": {
+        "8eaadfc6ae11dcea314eb02df0181424ed0c40df9f19c0f5236de0db98cee264": {
+          "added": 1797510473000,
+          "file": {
+            "name": "/de.dasuku.calculator_inator_304.apk",
+            "sha256": "8eaadfc6ae11dcea314eb02df0181424ed0c40df9f19c0f5236de0db98cee264",
+            "size": 4256000
+          },
+          "manifest": {
+            "versionName": "Build 304 (17.12.2026 13:23)",
+            "versionCode": 304,
+            "usesSdk": {
+              "minSdkVersion": 36,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
