@@ -1,10 +1,11 @@
 {
   "repo": {
-    "timestamp": 1797631620000
+    "timestamp": 1797632007000
   },
   "packages": {
     "de.dasuku.synocourier": {
       "metadata": {
+        "lastUpdated": 1797631984000,
         "screenshots": {
           "phone": {
             "en-US": [
@@ -71,6 +72,86 @@
         }
       },
       "versions": {
+        "dcf8b40ee6dc46099efa572669727a88454208deea5ee265c81cbdbc1d7f29a5": {
+          "added": 1797631984000,
+          "file": {
+            "name": "/de.dasuku.synocourier_323.apk",
+            "sha256": "dcf8b40ee6dc46099efa572669727a88454208deea5ee265c81cbdbc1d7f29a5",
+            "size": 3712021
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "Build 323 (18.12.2026 22:56)",
+            "versionCode": 323,
+            "usesSdk": {
+              "minSdkVersion": 36,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_LOCAL_NETWORK"
+              },
+              {
+                "name": "android.permission.READ_SMS"
+              },
+              {
+                "name": "android.permission.WRITE_SMS"
+              },
+              {
+                "name": "android.permission.SEND_SMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_SMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_MMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_WAP_PUSH"
+              },
+              {
+                "name": "android.permission.READ_CALL_LOG"
+              },
+              {
+                "name": "android.permission.WRITE_CALL_LOG"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "de.dasuku.synocourier.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
         "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1": {
           "releaseChannels": null
         }
