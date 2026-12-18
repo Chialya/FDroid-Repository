@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797525025000
+    "timestamp": 1797606751000
   },
   "packages": {
     "de.dasuku.calculator_inator": {
@@ -180,6 +180,72 @@
               }
             ]
           }
+        }
+      }
+    },
+    "de.dasuku.shade2": {
+      "metadata": {
+        "lastUpdated": 1797606749000
+      },
+      "versions": {
+        "a138e451e39ed9abafed87dfeaec996e81eeb2fcf4082c5833e2a737a5f25429": {
+          "added": 1797606749000,
+          "file": {
+            "name": "/de.dasuku.shade2_252.apk",
+            "sha256": "a138e451e39ed9abafed87dfeaec996e81eeb2fcf4082c5833e2a737a5f25429",
+            "size": 5152412
+          },
+          "manifest": {
+            "versionName": "Build 252 (18.12.2026 16:08)",
+            "versionCode": 252,
+            "usesSdk": {
+              "minSdkVersion": 37,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER_HINTS"
+              },
+              {
+                "name": "android.permission.BIND_APPWIDGET"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "de.dasuku.shade2.permission.READ_SETTINGS"
+              },
+              {
+                "name": "de.dasuku.shade2.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "de.dasuku.shade2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
+        "a61462b4f0cfc073fab3cbf3dde235e7ed54e7b92a473ecc1a4031a74757fc9d": {
+          "releaseChannels": null
         }
       }
     }
