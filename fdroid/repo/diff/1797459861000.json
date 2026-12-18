@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797606751000
+    "timestamp": 1797607385000
   },
   "packages": {
     "de.dasuku.calculator_inator": {
@@ -185,7 +185,63 @@
     },
     "de.dasuku.shade2": {
       "metadata": {
-        "lastUpdated": 1797606749000
+        "lastUpdated": 1797606749000,
+        "featureGraphic": {
+          "en-US": {
+            "name": "/de.dasuku.shade2/en-US/featureGraphic_IE8RToSHMWWsl3SxDjOHqnNOCQ8kT6Simsd9_Vhe0CY=.png",
+            "sha256": "204f114e84873165ac9774b10e3387aa734e090f244fa4a29ac77dfd585ed026",
+            "size": 34249
+          }
+        },
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/01.png",
+                "sha256": "6dfe935ba07244b7ee1480d094a7ec1acaae7e873c1bcb7ec907fea459916865",
+                "size": 2472256
+              },
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/02.png",
+                "sha256": "c346beac2751dea563117c72ce95b8fb3f45d827a99b272ddc6ce58a692b6e8e",
+                "size": 2191441
+              },
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/03.png",
+                "sha256": "b4e86bf90c9d3ee442e84d0fbab99ecd036e3c94e548fa07c3ea1bf47f6b1589",
+                "size": 403922
+              },
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/04.png",
+                "sha256": "1f6f8df57cbe83847850af381122e18f493c2c94639df266565927f6593a3cad",
+                "size": 151863
+              },
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/05.png",
+                "sha256": "6c9457cb4dbf20da7d7abee939167b4fccb38345c7200c681a2109c0adce465f",
+                "size": 202504
+              },
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/06.png",
+                "sha256": "7a2e5ac680f409eab1518767fa44f28d80d9afcc5f1a65bc5d68270d76000e7e",
+                "size": 265767
+              },
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/07.png",
+                "sha256": "2f9695405356a6c85cd09c865e4accf11edb45b48a8167710136f767df2eaa34",
+                "size": 563903
+              }
+            ]
+          }
+        },
+        "summary": {
+          "de-DE": "Schlanker Startbildschirm – ohne Werbung, Tracking und Google-Dienste",
+          "en-US": "Clean, free home screen – no ads, no tracking, no Google services"
+        },
+        "description": {
+          "de-DE": "<i>Shade Launcher 2</i> ist ein schlanker Startbildschirm für Android 17. Er ist frei, quelloffen und kommt ohne Werbung, ohne Tracking und ohne Google-Dienste aus. Die App ist eine modernisierte Weiterentwicklung des Shade Launcher von Amir Zaidi.\n\n<b>Frei und privat</b>\n<ul>\n<li>Keine Werbung, kein Tracking, keine Google-Dienste</li>\n<li>Kein Internetzugriff: Die App fragt die Internet-Berechtigung gar nicht erst an</li>\n<li>Der gesamte Code ist öffentlich (Apache-Lizenz 2.0)</li>\n</ul>\n\n<b>Das kann die App</b>\n<ul>\n<li>Startbildschirm-Gesten: Aktionen per Geste auslösen, mit Schritt-für-Schritt-Hilfe bei der Einrichtung</li>\n<li>Smartspace: Datum und weitere Infos oben auf dem Startbildschirm</li>\n<li>Aussehen: Symbolform und Schriftart wählen, Abstände im Raster anpassen, weicher Übergang</li>\n<li>Benachrichtigungspunkte an App-Symbolen</li>\n<li>Neue Apps automatisch auf dem Startbildschirm ablegen, Drehung ein- oder ausschaltbar</li>\n</ul>\n",
+          "en-US": "<i>Shade Launcher 2</i> is a slim home screen for Android 17. It is free, open source and works without ads, tracking or Google services. The app is a modernised continuation of the Shade Launcher by Amir Zaidi.\n\n<b>Free and private</b>\n<ul>\n<li>No ads, no tracking, no Google services</li>\n<li>No internet access: the app does not even request the internet permission</li>\n<li>All code is public (Apache License 2.0)</li>\n</ul>\n\n<b>What it offers</b>\n<ul>\n<li>Home screen gestures: trigger actions with a gesture, with step-by-step setup help</li>\n<li>Smartspace: date and more info at the top of the home screen</li>\n<li>Appearance: choose icon shape and font, adjust grid spacing, fading transition</li>\n<li>Notification dots on app icons</li>\n<li>Add new apps to the home screen automatically, rotation can be switched on or off</li>\n</ul>\n"
+        }
       },
       "versions": {
         "a138e451e39ed9abafed87dfeaec996e81eeb2fcf4082c5833e2a737a5f25429": {
