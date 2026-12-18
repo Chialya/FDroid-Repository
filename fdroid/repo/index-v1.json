@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797627866000,
+    "timestamp": 1797628396000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -22,7 +22,7 @@
       "license": "GPL-3.0-only",
       "name": "Calculator-inator",
       "sourceCode": "https://github.com/Chialya/Calculator-inator",
-      "added": 1797338571000,
+      "added": 1797525021000,
       "packageName": "de.dasuku.calculator_inator",
       "lastUpdated": 1797525021000,
       "localized": {
@@ -64,7 +64,7 @@
       "license": "Apache-2.0",
       "name": "Shade Launcher 2",
       "sourceCode": "https://github.com/chialya/shade",
-      "added": 1797230696000,
+      "added": 1797626409000,
       "packageName": "de.dasuku.shade2",
       "lastUpdated": 1797626409000,
       "localized": {
@@ -140,102 +140,6 @@
         ],
         "versionCode": 310,
         "versionName": "Build 310 (17.12.2026 17:25)"
-      },
-      {
-        "added": 1797515180000,
-        "apkName": "de.dasuku.calculator_inator_305.apk",
-        "hash": "99ccf2fc76b119d3541fe6ebbb23e8aa0cc43e9a14bfe9f24ab7e2c430010369",
-        "hashType": "sha256",
-        "minSdkVersion": 36,
-        "packageName": "de.dasuku.calculator_inator",
-        "sig": "b967a917743d6e207cfc53232234516f",
-        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
-        "size": 4292363,
-        "targetSdkVersion": 37,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ],
-          [
-            "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 305,
-        "versionName": "Build 305 (17.12.2026 14:43)"
-      },
-      {
-        "added": 1797510473000,
-        "apkName": "de.dasuku.calculator_inator_304.apk",
-        "hash": "8eaadfc6ae11dcea314eb02df0181424ed0c40df9f19c0f5236de0db98cee264",
-        "hashType": "sha256",
-        "minSdkVersion": 36,
-        "packageName": "de.dasuku.calculator_inator",
-        "sig": "b967a917743d6e207cfc53232234516f",
-        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
-        "size": 4256000,
-        "targetSdkVersion": 37,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ],
-          [
-            "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 304,
-        "versionName": "Build 304 (17.12.2026 13:23)"
-      },
-      {
-        "added": 1797459860000,
-        "apkName": "de.dasuku.calculator_inator_223.apk",
-        "hash": "2bb7eb087e2c71024ae87fd35458455506807fca8df4593edaa8292ee6125bba",
-        "hashType": "sha256",
-        "minSdkVersion": 36,
-        "packageName": "de.dasuku.calculator_inator",
-        "sig": "b967a917743d6e207cfc53232234516f",
-        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
-        "size": 4188236,
-        "targetSdkVersion": 37,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ],
-          [
-            "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 223,
-        "versionName": "Build 223 (16.12.2026 23:03)"
-      },
-      {
-        "added": 1797338571000,
-        "apkName": "de.dasuku.calculator_inator_50.apk",
-        "hash": "4e54ce01f687b16173f9969f9bdcd13c02eaf1c5391cdb2d72c1a7a36fbc4930",
-        "hashType": "sha256",
-        "minSdkVersion": 21,
-        "packageName": "de.dasuku.calculator_inator",
-        "sig": "b967a917743d6e207cfc53232234516f",
-        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
-        "size": 4764099,
-        "targetSdkVersion": 33,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ],
-          [
-            "de.dasuku.calculator_inator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 50,
-        "versionName": "Build 50 (15.12.2026 13:38)"
       }
     ],
     "de.dasuku.shade2": [
@@ -298,126 +202,6 @@
         ],
         "versionCode": 262,
         "versionName": "Build 262 (18.12.2026 21:34)"
-      },
-      {
-        "added": 1797606749000,
-        "apkName": "de.dasuku.shade2_252.apk",
-        "hash": "a138e451e39ed9abafed87dfeaec996e81eeb2fcf4082c5833e2a737a5f25429",
-        "hashType": "sha256",
-        "minSdkVersion": 37,
-        "packageName": "de.dasuku.shade2",
-        "sig": "b967a917743d6e207cfc53232234516f",
-        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
-        "size": 5152412,
-        "targetSdkVersion": 37,
-        "uses-permission": [
-          [
-            "android.permission.VIBRATE",
-            null
-          ],
-          [
-            "android.permission.QUERY_ALL_PACKAGES",
-            null
-          ],
-          [
-            "android.permission.CALL_PHONE",
-            null
-          ],
-          [
-            "android.permission.SET_WALLPAPER",
-            null
-          ],
-          [
-            "android.permission.SET_WALLPAPER_HINTS",
-            null
-          ],
-          [
-            "android.permission.BIND_APPWIDGET",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_BOOT_COMPLETED",
-            null
-          ],
-          [
-            "android.permission.REQUEST_DELETE_PACKAGES",
-            null
-          ],
-          [
-            "de.dasuku.shade2.permission.READ_SETTINGS",
-            null
-          ],
-          [
-            "de.dasuku.shade2.permission.WRITE_SETTINGS",
-            null
-          ],
-          [
-            "de.dasuku.shade2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 252,
-        "versionName": "Build 252 (18.12.2026 16:08)"
-      },
-      {
-        "added": 1797230696000,
-        "apkName": "de.dasuku.shade2_235.apk",
-        "hash": "a61462b4f0cfc073fab3cbf3dde235e7ed54e7b92a473ecc1a4031a74757fc9d",
-        "hashType": "sha256",
-        "minSdkVersion": 37,
-        "packageName": "de.dasuku.shade2",
-        "sig": "b967a917743d6e207cfc53232234516f",
-        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
-        "size": 5152332,
-        "targetSdkVersion": 37,
-        "uses-permission": [
-          [
-            "android.permission.VIBRATE",
-            null
-          ],
-          [
-            "android.permission.QUERY_ALL_PACKAGES",
-            null
-          ],
-          [
-            "android.permission.CALL_PHONE",
-            null
-          ],
-          [
-            "android.permission.SET_WALLPAPER",
-            null
-          ],
-          [
-            "android.permission.SET_WALLPAPER_HINTS",
-            null
-          ],
-          [
-            "android.permission.BIND_APPWIDGET",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_BOOT_COMPLETED",
-            null
-          ],
-          [
-            "android.permission.REQUEST_DELETE_PACKAGES",
-            null
-          ],
-          [
-            "de.dasuku.shade2.permission.READ_SETTINGS",
-            null
-          ],
-          [
-            "de.dasuku.shade2.permission.WRITE_SETTINGS",
-            null
-          ],
-          [
-            "de.dasuku.shade2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 235,
-        "versionName": "Build 235 (14.12.2026 04:22)"
       }
     ],
     "de.dasuku.synocourier": [

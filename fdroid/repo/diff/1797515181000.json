@@ -1,10 +1,11 @@
 {
   "repo": {
-    "timestamp": 1797627866000
+    "timestamp": 1797628396000
   },
   "packages": {
     "de.dasuku.calculator_inator": {
       "metadata": {
+        "added": 1797525021000,
         "lastUpdated": 1797525021000,
         "featureGraphic": {
           "en-US": {
@@ -94,6 +95,10 @@
         }
       },
       "versions": {
+        "99ccf2fc76b119d3541fe6ebbb23e8aa0cc43e9a14bfe9f24ab7e2c430010369": null,
+        "8eaadfc6ae11dcea314eb02df0181424ed0c40df9f19c0f5236de0db98cee264": null,
+        "2bb7eb087e2c71024ae87fd35458455506807fca8df4593edaa8292ee6125bba": null,
+        "4e54ce01f687b16173f9969f9bdcd13c02eaf1c5391cdb2d72c1a7a36fbc4930": null,
         "4bbdd4f68ab55dd5c8e1a44f5da7f28a1c7d4140b7b2046d3e131318ef086142": {
           "added": 1797525021000,
           "file": {
@@ -127,6 +132,7 @@
     },
     "de.dasuku.shade2": {
       "metadata": {
+        "added": 1797626409000,
         "lastUpdated": 1797626409000,
         "featureGraphic": {
           "en-US": {
@@ -201,6 +207,7 @@
         }
       },
       "versions": {
+        "a61462b4f0cfc073fab3cbf3dde235e7ed54e7b92a473ecc1a4031a74757fc9d": null,
         "130399d58c82fd6604cb64ad55fa50e9ea76885bc0a104b5bf7f54a4fe3889a8": {
           "added": 1797626409000,
           "file": {
@@ -256,65 +263,6 @@
               }
             ]
           }
-        },
-        "a138e451e39ed9abafed87dfeaec996e81eeb2fcf4082c5833e2a737a5f25429": {
-          "added": 1797606749000,
-          "file": {
-            "name": "/de.dasuku.shade2_252.apk",
-            "sha256": "a138e451e39ed9abafed87dfeaec996e81eeb2fcf4082c5833e2a737a5f25429",
-            "size": 5152412
-          },
-          "manifest": {
-            "versionName": "Build 252 (18.12.2026 16:08)",
-            "versionCode": 252,
-            "usesSdk": {
-              "minSdkVersion": 37,
-              "targetSdkVersion": 37
-            },
-            "signer": {
-              "sha256": [
-                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
-              ]
-            },
-            "usesPermission": [
-              {
-                "name": "android.permission.VIBRATE"
-              },
-              {
-                "name": "android.permission.QUERY_ALL_PACKAGES"
-              },
-              {
-                "name": "android.permission.CALL_PHONE"
-              },
-              {
-                "name": "android.permission.SET_WALLPAPER"
-              },
-              {
-                "name": "android.permission.SET_WALLPAPER_HINTS"
-              },
-              {
-                "name": "android.permission.BIND_APPWIDGET"
-              },
-              {
-                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-              },
-              {
-                "name": "android.permission.REQUEST_DELETE_PACKAGES"
-              },
-              {
-                "name": "de.dasuku.shade2.permission.READ_SETTINGS"
-              },
-              {
-                "name": "de.dasuku.shade2.permission.WRITE_SETTINGS"
-              },
-              {
-                "name": "de.dasuku.shade2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-              }
-            ]
-          }
-        },
-        "a61462b4f0cfc073fab3cbf3dde235e7ed54e7b92a473ecc1a4031a74757fc9d": {
-          "releaseChannels": null
         }
       }
     }
