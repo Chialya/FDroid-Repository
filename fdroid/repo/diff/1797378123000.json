@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797626423000
+    "timestamp": 1797627444000
   },
   "packages": {
     "de.dasuku.calculator_inator": {
@@ -237,26 +237,41 @@
               },
               {
                 "name": "/de.dasuku.shade2/en-US/phoneScreenshots/03.png",
-                "sha256": "b4e86bf90c9d3ee442e84d0fbab99ecd036e3c94e548fa07c3ea1bf47f6b1589",
-                "size": 403922
+                "sha256": "eb0a58e008d7e1275863d176dc89c8c5aa0c68cab178c85288c76dad95008930",
+                "size": 500710
               },
               {
                 "name": "/de.dasuku.shade2/en-US/phoneScreenshots/04.png",
-                "sha256": "1f6f8df57cbe83847850af381122e18f493c2c94639df266565927f6593a3cad",
-                "size": 151863
+                "sha256": "2485542290dce4a054d7c339f1914232e9a8263ad419d085b57a0de3964ba8e7",
+                "size": 426028
               },
               {
                 "name": "/de.dasuku.shade2/en-US/phoneScreenshots/05.png",
-                "sha256": "6c9457cb4dbf20da7d7abee939167b4fccb38345c7200c681a2109c0adce465f",
-                "size": 202504
+                "sha256": "49f6be5620f3e3732da6eb3c0cfeb0309591e4609e0471c588353881b5784716",
+                "size": 141834
               },
               {
                 "name": "/de.dasuku.shade2/en-US/phoneScreenshots/06.png",
-                "sha256": "7a2e5ac680f409eab1518767fa44f28d80d9afcc5f1a65bc5d68270d76000e7e",
-                "size": 265767
+                "sha256": "1db7c5ed9d7e5921e960adf1e6f2c34b454070a09b1b9f86af40a8eecdd90b03",
+                "size": 155032
               },
               {
                 "name": "/de.dasuku.shade2/en-US/phoneScreenshots/07.png",
+                "sha256": "36987ce9d85059d164c197954e866a4b3f973fce312d6e748e9c36113e89285e",
+                "size": 104825
+              },
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/08.png",
+                "sha256": "e6f65c5aed693ef6ccb82cf1a0607cdc97c00b5d9dbcb38a81cf043ce1c73cdc",
+                "size": 157505
+              },
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/09.png",
+                "sha256": "7f8bd6fb04b71f7ed4d9b8be6c5488b5cfff4794870f3ae71f226f80ce766604",
+                "size": 142592
+              },
+              {
+                "name": "/de.dasuku.shade2/en-US/phoneScreenshots/10.png",
                 "sha256": "2f9695405356a6c85cd09c865e4accf11edb45b48a8167710136f767df2eaa34",
                 "size": 563903
               }

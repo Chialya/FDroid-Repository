@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797626423000,
+    "timestamp": 1797627444000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -85,7 +85,10 @@
             "04.png",
             "05.png",
             "06.png",
-            "07.png"
+            "07.png",
+            "08.png",
+            "09.png",
+            "10.png"
           ],
           "summary": "Clean, free home screen \u2013 no ads, no tracking, no Google services"
         }
