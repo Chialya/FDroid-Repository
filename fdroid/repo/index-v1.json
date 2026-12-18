@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797632794000,
+    "timestamp": 1797633026000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -101,10 +101,8 @@
       ],
       "suggestedVersionName": "Build 323 (18.12.2026 22:56)",
       "suggestedVersionCode": "323",
-      "description": "Sichert SMS-Nachrichten und Anruflisten sowie Signal-Backups auf einem\nSynology-NAS. Unterst\u00fctzt die Wiederherstellung der gesicherten Daten.\n",
       "license": "Unknown",
       "name": "SynoCourier",
-      "summary": "Anrufliste und Messenger-Backup automatisch auf ein Synology NAS sichern.",
       "added": 1797229912000,
       "packageName": "de.dasuku.synocourier",
       "lastUpdated": 1797631984000,

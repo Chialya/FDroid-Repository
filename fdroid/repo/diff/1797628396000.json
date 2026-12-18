@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797632794000
+    "timestamp": 1797633026000
   },
   "packages": {
     "de.dasuku.synocourier": {
@@ -68,7 +68,12 @@
           }
         },
         "summary": {
-          "en-US": "Anrufliste und Messenger-Backup automatisch auf ein Synology NAS sichern."
+          "en-US": null,
+          "de-DE": "Anrufliste und Messenger-Backup automatisch auf ein Synology NAS sichern."
+        },
+        "description": {
+          "en-US": null,
+          "de-DE": "<i>SynoCourier</i> sichert Anrufliste und Nachrichten automatisch auf dein eigenes Synology NAS und stellt sie bei Bedarf wieder her. Die App ist privat gedacht: keine Cloud, kein Konto, keine Werbung und kein Tracking. Deine Daten gehen nur an dein NAS.\n\n<b>Privat und unter deiner Kontrolle</b>\n<ul>\n<li>Übertragung per HTTPS direkt an dein NAS, kein Server Dritter</li>\n<li>Zugangsdaten werden verschlüsselt auf dem Gerät gespeichert (AES-256-GCM, Android Keystore)</li>\n<li>Selbstsignierte NAS-Zertifikate lassen sich optional per Fingerprint absichern</li>\n<li>Alte Sicherungen bleiben bei Fehlern erhalten</li>\n</ul>\n\n<b>Das kann die App</b>\n<ul>\n<li>Automatisches Backup: täglich zur gewählten Uhrzeit, energiesparend oder zeitgenau, optional nur während des Ladens</li>\n<li>Messenger-Backup: SMS, Signal und weitere Messenger wie WhatsApp als Module, einzeln ein- und ausschaltbar</li>\n<li>Anrufliste sichern und wiederherstellen</li>\n<li>Fortlaufendes Backup: auf Wunsch nur neue Einträge ergänzen</li>\n<li>Wiederherstellung per Assistent: nur fehlende Einträge ergänzen oder vollständig ersetzen, mit Fortschritt und Ergebnis</li>\n<li>Übersicht über Berechtigungen, NAS-Verbindung und letztes Backup</li>\n<li>Protokoll aller Vorgänge, als Textdatei speicherbar</li>\n</ul>\n\n<b>Voraussetzungen</b>\n<ul>\n<li>Android 16 oder neuer</li>\n<li>Synology NAS mit DSM und File Station, erreichbar per HTTPS</li>\n</ul>\n\nSynoCourier ist ein privat entwickeltes Projekt und wird ohne Gewähr bereitgestellt. Prüfe regelmäßig, ob Sicherungen erfolgreich erstellt wurden.\n"
         }
       },
       "versions": {
