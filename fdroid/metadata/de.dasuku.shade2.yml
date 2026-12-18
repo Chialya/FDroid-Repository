@@ -5,10 +5,6 @@ AuthorName: Chialya
 SourceCode: https://github.com/chialya/shade
 IssueTracker: https://github.com/chialya/shade/issues
 Name: Shade Launcher 2
-Summary: Schlanker, werbefreier Android-Launcher
-Description: |-
-  Shade Launcher 2 ist ein schlanker, werbefreier Android-Launcher,
-  basierend auf Google's Launcher3 und dem urspruenglichen Shade Launcher.
 CurrentVersion: Build 252 (18.12.2026 16:08)
 CurrentVersionCode: 252
 UpdateCheckMode: Static
