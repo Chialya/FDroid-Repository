@@ -1,10 +1,11 @@
 {
   "repo": {
-    "timestamp": 1797607385000
+    "timestamp": 1797626423000
   },
   "packages": {
     "de.dasuku.shade2": {
       "metadata": {
+        "lastUpdated": 1797626409000,
         "featureGraphic": {
           "en-US": {
             "name": "/de.dasuku.shade2/en-US/featureGraphic_IE8RToSHMWWsl3SxDjOHqnNOCQ8kT6Simsd9_Vhe0CY=.png",
@@ -60,6 +61,64 @@
         "description": {
           "de-DE": "<i>Shade Launcher 2</i> ist ein schlanker Startbildschirm für Android 17. Er ist frei, quelloffen und kommt ohne Werbung, ohne Tracking und ohne Google-Dienste aus. Die App ist eine modernisierte Weiterentwicklung des Shade Launcher von Amir Zaidi.\n\n<b>Frei und privat</b>\n<ul>\n<li>Keine Werbung, kein Tracking, keine Google-Dienste</li>\n<li>Kein Internetzugriff: Die App fragt die Internet-Berechtigung gar nicht erst an</li>\n<li>Der gesamte Code ist öffentlich (Apache-Lizenz 2.0)</li>\n</ul>\n\n<b>Das kann die App</b>\n<ul>\n<li>Startbildschirm-Gesten: Aktionen per Geste auslösen, mit Schritt-für-Schritt-Hilfe bei der Einrichtung</li>\n<li>Smartspace: Datum und weitere Infos oben auf dem Startbildschirm</li>\n<li>Aussehen: Symbolform und Schriftart wählen, Abstände im Raster anpassen, weicher Übergang</li>\n<li>Benachrichtigungspunkte an App-Symbolen</li>\n<li>Neue Apps automatisch auf dem Startbildschirm ablegen, Drehung ein- oder ausschaltbar</li>\n</ul>\n",
           "en-US": "<i>Shade Launcher 2</i> is a slim home screen for Android 17. It is free, open source and works without ads, tracking or Google services. The app is a modernised continuation of the Shade Launcher by Amir Zaidi.\n\n<b>Free and private</b>\n<ul>\n<li>No ads, no tracking, no Google services</li>\n<li>No internet access: the app does not even request the internet permission</li>\n<li>All code is public (Apache License 2.0)</li>\n</ul>\n\n<b>What it offers</b>\n<ul>\n<li>Home screen gestures: trigger actions with a gesture, with step-by-step setup help</li>\n<li>Smartspace: date and more info at the top of the home screen</li>\n<li>Appearance: choose icon shape and font, adjust grid spacing, fading transition</li>\n<li>Notification dots on app icons</li>\n<li>Add new apps to the home screen automatically, rotation can be switched on or off</li>\n</ul>\n"
+        }
+      },
+      "versions": {
+        "130399d58c82fd6604cb64ad55fa50e9ea76885bc0a104b5bf7f54a4fe3889a8": {
+          "added": 1797626409000,
+          "file": {
+            "name": "/de.dasuku.shade2_262.apk",
+            "sha256": "130399d58c82fd6604cb64ad55fa50e9ea76885bc0a104b5bf7f54a4fe3889a8",
+            "size": 5272724
+          },
+          "manifest": {
+            "versionName": "Build 262 (18.12.2026 21:34)",
+            "versionCode": 262,
+            "usesSdk": {
+              "minSdkVersion": 37,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER_HINTS"
+              },
+              {
+                "name": "android.permission.BIND_APPWIDGET"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "de.dasuku.shade2.permission.READ_SETTINGS"
+              },
+              {
+                "name": "de.dasuku.shade2.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "de.dasuku.shade2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
         }
       }
     }

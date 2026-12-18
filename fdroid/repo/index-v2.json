@@ -14,7 +14,7 @@
       }
     },
     "address": "https://chialya.github.io/FDroid-Repository/fdroid/repo",
-    "timestamp": 1797607385000,
+    "timestamp": 1797626423000,
     "categories": {
       "System": {
         "name": {
@@ -287,7 +287,7 @@
           "System"
         ],
         "issueTracker": "https://github.com/chialya/shade/issues",
-        "lastUpdated": 1797606749000,
+        "lastUpdated": 1797626409000,
         "license": "Apache-2.0",
         "sourceCode": "https://github.com/chialya/shade",
         "featureGraphic": {
@@ -360,6 +360,62 @@
         "preferredSigner": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
       },
       "versions": {
+        "130399d58c82fd6604cb64ad55fa50e9ea76885bc0a104b5bf7f54a4fe3889a8": {
+          "added": 1797626409000,
+          "file": {
+            "name": "/de.dasuku.shade2_262.apk",
+            "sha256": "130399d58c82fd6604cb64ad55fa50e9ea76885bc0a104b5bf7f54a4fe3889a8",
+            "size": 5272724
+          },
+          "manifest": {
+            "versionName": "Build 262 (18.12.2026 21:34)",
+            "versionCode": 262,
+            "usesSdk": {
+              "minSdkVersion": 37,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER_HINTS"
+              },
+              {
+                "name": "android.permission.BIND_APPWIDGET"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "de.dasuku.shade2.permission.READ_SETTINGS"
+              },
+              {
+                "name": "de.dasuku.shade2.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "de.dasuku.shade2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
         "a138e451e39ed9abafed87dfeaec996e81eeb2fcf4082c5833e2a737a5f25429": {
           "added": 1797606749000,
           "file": {
