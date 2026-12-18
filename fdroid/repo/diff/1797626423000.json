@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797628396000
+    "timestamp": 1797631620000
   },
   "packages": {
     "de.dasuku.calculator_inator": {
@@ -77,6 +77,79 @@
       "versions": {
         "a138e451e39ed9abafed87dfeaec996e81eeb2fcf4082c5833e2a737a5f25429": null,
         "a61462b4f0cfc073fab3cbf3dde235e7ed54e7b92a473ecc1a4031a74757fc9d": null
+      }
+    },
+    "de.dasuku.synocourier": {
+      "metadata": {
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/01.png",
+                "sha256": "c12c4fb44390a47c87fb72127f3efba68f7a3b01a2984931dd63190ec5d620e3",
+                "size": 155497
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/02.png",
+                "sha256": "3ad5d42e5e1567e0686fdb8499b70c553904ea174872701a0a91b925dd79d21a",
+                "size": 190153
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/03.png",
+                "sha256": "b8b7579d809cbe4a132e5f3f929410d927febf3d5e051ee94b94641201a55f6e",
+                "size": 169958
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/04.png",
+                "sha256": "94e2c9f4b04f6b593bacc8d842486e02e815452af75aed7b2ba26f4ebcdfc0f6",
+                "size": 225479
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/05.png",
+                "sha256": "2e1c085ad2cf2399bdb6208d29e79fde86a7153889383be58ca26f10d1446c2c",
+                "size": 220800
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/06.png",
+                "sha256": "6034e5494b7a043b90aabfae0d12ef48080cc220980de16dd307162f68e21752",
+                "size": 111309
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/07.png",
+                "sha256": "1b0089d5f2af9fb9a8aacb5b46b56cb75575bb047346d986e51f13a16c3cf520",
+                "size": 137547
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/08.png",
+                "sha256": "a99950c467f42bc3b362934afeadcb373ba4432c0e4b8c0dfe0ed41b549ab7b5",
+                "size": 151817
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/09.png",
+                "sha256": "b1276fbd7b1cc882b5839fe0a63f947e457416f5f7f23bb3fa36e989196b26ae",
+                "size": 139343
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/10.png",
+                "sha256": "0df1e26c59294c4ef3c4704ad3929663925f3c742e8ee9bd79fcdbce7de8a293",
+                "size": 405272
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/11.png",
+                "sha256": "271f4f5eecbfc71934f7d41d8bc5369ef9f813049a849504e5d20675f98b179a",
+                "size": 204578
+              }
+            ]
+          }
+        },
+        "summary": {
+          "en-US": "Anrufliste und Messenger-Backup automatisch auf ein Synology NAS sichern."
+        }
+      },
+      "versions": {
+        "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1": {
+          "releaseChannels": null
+        }
       }
     }
   }
