@@ -322,17 +322,7 @@ jobs:
           cp -r "$SRC/fastlane/metadata/android/." "$DEST/"
           ls -R "$DEST"
 
-      - name: SynoCourier Texte und Screenshots aus main holen
-        run: |
-          set -euo pipefail
-          SRC="$RUNNER_TEMP/synocourier"
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/Chialya/synocourier "$SRC"
-          git -C "$SRC" sparse-checkout set fastlane/metadata/android
-          DEST="$GITHUB_WORKSPACE/source/fdroid/metadata/de.dasuku.synocourier"
-          rm -rf "$DEST"
-          mkdir -p "$DEST"
-          cp -r "$SRC/fastlane/metadata/android/." "$DEST/"
-          ls -R "$DEST"
+      # SynoCourier: Repo ist privat, daher liegen Texte/Screenshots direkt in fdroid/metadata/de.dasuku.synocourier/.
 
       - name: Generate the signed F-Droid repository index
         working-directory: source/fdroid
