@@ -38,8 +38,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release-Tag mit der zu veröffentlichenden APK"
-        required: true
+        description: "Release-Tag mit der APK (leer = neuestes synocourier-build-*)"
+        required: false
+        default: ""
         type: string
   push:
     branches:
@@ -161,6 +162,12 @@ jobs:
             esac
           elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             TAG="$MANUAL_TAG"
+            if [ -z "$TAG" ]; then
+              # Ohne Eingabe: neuestes SynoCourier-Release (höchste Build-Nummer) nehmen.
+              TAG=$(gh release list --repo Chialya/FDroid-Repository --limit 100 --json tagName --jq '.[].tagName' \
+                | sed -n 's/^synocourier-build-\([0-9][0-9]*\)$/\1 &/p' | sort -n -r | head -n1 | cut -d' ' -f2)
+              echo "Kein Tag angegeben, verwende neuestes SynoCourier-Release: $TAG"
+            fi
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
             TAG=$(printf '%s' "$PUSH_MESSAGE" | sed -n 's/.*\[run-fdroid\][[:space:]]*\(build-[^[:space:]]*\|synocourier-build-[^[:space:]]*\|calculator-inator-build-[^[:space:]]*\).*/\1/p')
           else
