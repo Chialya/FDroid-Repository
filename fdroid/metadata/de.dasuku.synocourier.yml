@@ -7,6 +7,6 @@ Summary: Anrufliste und Messenger-Backup automatisch auf ein Synology NAS sicher
 Description: |
   Sichert SMS-Nachrichten und Anruflisten sowie Signal-Backups auf einem
   Synology-NAS. Unterstützt die Wiederherstellung der gesicherten Daten.
-CurrentVersion: 1.3.0
-CurrentVersionCode: 319
+CurrentVersion: Build 323 (18.12.2026 22:56)
+CurrentVersionCode: 323
 UpdateCheckMode: Static
