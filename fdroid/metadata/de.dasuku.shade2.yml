@@ -9,6 +9,6 @@ Summary: Schlanker, werbefreier Android-Launcher
 Description: |-
   Shade Launcher 2 ist ein schlanker, werbefreier Android-Launcher,
   basierend auf Google's Launcher3 und dem urspruenglichen Shade Launcher.
-CurrentVersion: 1
-CurrentVersionCode: 1
+CurrentVersion: Build 252 (18.12.2026 16:08)
+CurrentVersionCode: 252
 UpdateCheckMode: Static
