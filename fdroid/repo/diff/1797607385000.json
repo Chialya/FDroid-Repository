@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797633026000
+    "timestamp": 1797726717000
   },
   "packages": {
     "de.dasuku.calculator_inator": {
@@ -17,7 +17,7 @@
     "de.dasuku.shade2": {
       "metadata": {
         "added": 1797626409000,
-        "lastUpdated": 1797626409000,
+        "lastUpdated": 1797726698000,
         "screenshots": {
           "phone": {
             "en-US": [
@@ -78,6 +78,62 @@
       "versions": {
         "a138e451e39ed9abafed87dfeaec996e81eeb2fcf4082c5833e2a737a5f25429": null,
         "a61462b4f0cfc073fab3cbf3dde235e7ed54e7b92a473ecc1a4031a74757fc9d": null,
+        "3419177501a4eacd9051caca8377430d1191d1095daeb5e248022318496cef45": {
+          "added": 1797726698000,
+          "file": {
+            "name": "/de.dasuku.shade2_263.apk",
+            "sha256": "3419177501a4eacd9051caca8377430d1191d1095daeb5e248022318496cef45",
+            "size": 5272720
+          },
+          "manifest": {
+            "versionName": "Build 263 (20.12.2026 01:26)",
+            "versionCode": 263,
+            "usesSdk": {
+              "minSdkVersion": 37,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER_HINTS"
+              },
+              {
+                "name": "android.permission.BIND_APPWIDGET"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "de.dasuku.shade2.permission.READ_SETTINGS"
+              },
+              {
+                "name": "de.dasuku.shade2.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "de.dasuku.shade2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
         "130399d58c82fd6604cb64ad55fa50e9ea76885bc0a104b5bf7f54a4fe3889a8": {
           "added": 1797626409000,
           "file": {
