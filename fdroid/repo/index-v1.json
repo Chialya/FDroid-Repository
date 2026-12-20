@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797764448000,
+    "timestamp": 1797808337000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -99,13 +99,13 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "Build 362 (20.12.2026 11:55)",
-      "suggestedVersionCode": "362",
+      "suggestedVersionName": "Build 370 (21.12.2026 00:05)",
+      "suggestedVersionCode": "370",
       "license": "Unknown",
       "name": "SynoCourier",
       "added": 1797229912000,
       "packageName": "de.dasuku.synocourier",
-      "lastUpdated": 1797764434000,
+      "lastUpdated": 1797808319000,
       "localized": {
         "de-DE": {
           "description": "<i>SynoCourier</i> sichert Anrufliste und Nachrichten automatisch auf dein eigenes Synology NAS und stellt sie bei Bedarf wieder her. Die App ist privat gedacht: keine Cloud, kein Konto, keine Werbung und kein Tracking. Deine Daten gehen nur an dein NAS.\n\n<b>Privat und unter deiner Kontrolle</b>\n<ul>\n<li>\u00dcbertragung per HTTPS direkt an dein NAS, kein Server Dritter</li>\n<li>Zugangsdaten werden verschl\u00fcsselt auf dem Ger\u00e4t gespeichert (AES-256-GCM, Android Keystore)</li>\n<li>Selbstsignierte NAS-Zertifikate lassen sich optional per Fingerprint absichern</li>\n<li>Alte Sicherungen bleiben bei Fehlern erhalten</li>\n</ul>\n\n<b>Das kann die App</b>\n<ul>\n<li>Automatisches Backup: t\u00e4glich zur gew\u00e4hlten Uhrzeit, energiesparend oder zeitgenau, optional nur w\u00e4hrend des Ladens</li>\n<li>Messenger-Backup: SMS, Signal und weitere Messenger wie WhatsApp als Module, einzeln ein- und ausschaltbar</li>\n<li>Anrufliste sichern und wiederherstellen</li>\n<li>Fortlaufendes Backup: auf Wunsch nur neue Eintr\u00e4ge erg\u00e4nzen</li>\n<li>Wiederherstellung per Assistent: nur fehlende Eintr\u00e4ge erg\u00e4nzen oder vollst\u00e4ndig ersetzen, mit Fortschritt und Ergebnis</li>\n<li>\u00dcbersicht \u00fcber Berechtigungen, NAS-Verbindung und letztes Backup</li>\n<li>Protokoll aller Vorg\u00e4nge, als Textdatei speicherbar</li>\n</ul>\n\n<b>Voraussetzungen</b>\n<ul>\n<li>Android 16 oder neuer</li>\n<li>Synology NAS mit DSM und File Station, erreichbar per HTTPS</li>\n</ul>\n\nSynoCourier ist ein privat entwickeltes Projekt und wird ohne Gew\u00e4hr bereitgestellt. Pr\u00fcfe regelm\u00e4\u00dfig, ob Sicherungen erfolgreich erstellt wurden.\n",
@@ -281,6 +281,96 @@
       }
     ],
     "de.dasuku.synocourier": [
+      {
+        "added": 1797808319000,
+        "apkName": "de.dasuku.synocourier_370.apk",
+        "hash": "589941e2ac7e5837f96a405edfee66a73dd8c6f5a6ec020966f38695ca53f628",
+        "hashType": "sha256",
+        "minSdkVersion": 36,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "de.dasuku.synocourier",
+        "sig": "b967a917743d6e207cfc53232234516f",
+        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
+        "size": 3892445,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.ACCESS_LOCAL_NETWORK",
+            null
+          ],
+          [
+            "android.permission.READ_SMS",
+            null
+          ],
+          [
+            "android.permission.WRITE_SMS",
+            null
+          ],
+          [
+            "android.permission.SEND_SMS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_SMS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_MMS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_WAP_PUSH",
+            null
+          ],
+          [
+            "android.permission.READ_CALL_LOG",
+            null
+          ],
+          [
+            "android.permission.WRITE_CALL_LOG",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.SCHEDULE_EXACT_ALARM",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "de.dasuku.synocourier.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 370,
+        "versionName": "Build 370 (21.12.2026 00:05)"
+      },
       {
         "added": 1797764434000,
         "apkName": "de.dasuku.synocourier_362.apk",

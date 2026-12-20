@@ -10,7 +10,7 @@
     "--verbose"
   ],
   "disabled": [],
-  "endTimestamp": 1797764451210,
+  "endTimestamp": 1797808340667,
   "failedBuilds": {},
   "jarsigner": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/jarsigner",
   "keytool": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/keytool",
@@ -22,14 +22,14 @@
   ],
   "noUpdateCheck": [],
   "stages": {
-    "delete_disabled_builds": 1797764432634,
-    "index.make repo": 1797764448849,
-    "prepare_apps repo": 1797764434579,
-    "process_apks": 1797764432634,
-    "read_added_date_from_all_apks": 1797764434578,
-    "remove_apks": 1797764434577,
-    "scan_repo_files": 1797764434577
+    "delete_disabled_builds": 1797808317236,
+    "index.make repo": 1797808337896,
+    "prepare_apps repo": 1797808319489,
+    "process_apks": 1797808317237,
+    "read_added_date_from_all_apks": 1797808319489,
+    "remove_apks": 1797808319488,
+    "scan_repo_files": 1797808319487
   },
-  "startTimestamp": 1797764432000,
+  "startTimestamp": 1797808317000,
   "subcommand": "update"
 }
