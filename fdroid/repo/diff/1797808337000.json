@@ -1,0 +1,148 @@
+{
+  "repo": {
+    "timestamp": 1797962328000
+  },
+  "packages": {
+    "de.dasuku.synocourier": {
+      "metadata": {
+        "lastUpdated": 1797962306000,
+        "license": "EUPL-1.2",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/01.png",
+                "sha256": "ada7823dc3ca7d25ed9719956439e34b2887ead5a99ac4a3ec0bdfb68271a972",
+                "size": 157509
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/02.png",
+                "sha256": "b414840c433ae80a0b5c01a8c44de8584561e4a26c4c6bf9fabb0fb2d143e0fa",
+                "size": 212760
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/03.png",
+                "sha256": "f30dd7de1bfe05c7d17925bdad8d11790376ed75022fac991de6adb80e7e9721",
+                "size": 177018
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/04.png",
+                "sha256": "1ce599ff8a8a14069d2aa6ce8d688a41210120e5d86b3ad2e09ca91745cbf4c5",
+                "size": 227176
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/05.png",
+                "sha256": "3686aefa34cea05bf1cf7329835ab4073eb7583c677c85b6f798cd3ad357650e",
+                "size": 118620
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/06.png",
+                "sha256": "8577cbccf09d1deae1f8bd791b9369d0639e8e4454c88a8efdf2fde2d59f8bfd",
+                "size": 110565
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/07.png",
+                "sha256": "cbaac79db8d36aa0c546d6384df98c0aea7cc51cbd9f3ef84be9d50ce5094936",
+                "size": 142066
+              },
+              {
+                "name": "/de.dasuku.synocourier/en-US/phoneScreenshots/08.png",
+                "sha256": "aa6b3f9cf3ab64ddd0ffc9e03652f66077ca43c16d2b5a741782458f78e82f8c",
+                "size": 135052
+              }
+            ]
+          }
+        },
+        "summary": {
+          "en-US": "Back up call log and messengers to your Synology NAS automatically."
+        },
+        "description": {
+          "de-DE": "<i>SynoCourier</i> sichert Anrufliste und Nachrichten automatisch auf dein eigenes Synology NAS und stellt sie bei Bedarf wieder her. Die App ist privat gedacht: keine Cloud, kein Konto, keine Werbung und kein Tracking. Deine Daten gehen nur an dein NAS.\n\n<b>Privat und unter deiner Kontrolle</b>\n<ul>\n<li>Übertragung per HTTPS direkt an dein NAS, kein Server Dritter</li>\n<li>Zugangsdaten werden verschlüsselt auf dem Gerät gespeichert (AES-256-GCM, Android Keystore)</li>\n<li>Selbstsignierte NAS-Zertifikate lassen sich optional per Fingerprint absichern</li>\n<li>Alte Sicherungen bleiben bei Fehlern erhalten</li>\n</ul>\n\n<b>Das kann die App</b>\n<ul>\n<li>Automatisches Backup: täglich zur gewählten Uhrzeit, energiesparend oder zeitgenau, optional nur während des Ladens</li>\n<li>Messenger-Backup: SMS, Signal und weitere Messenger wie WhatsApp als Module, einzeln ein- und ausschaltbar</li>\n<li>Anrufliste sichern und wiederherstellen</li>\n<li>Automatische Backups ergänzen nur neue Einträge, „Jetzt sichern“ gleicht vollständig ab</li>\n<li>Wiederherstellung per Assistent: nur fehlende Einträge ergänzen oder vollständig ersetzen, mit Fortschritt und Ergebnis</li>\n<li>Übersicht über Berechtigungen, NAS-Verbindung und letztes Backup</li>\n<li>Protokoll aller Vorgänge, als Textdatei speicherbar</li>\n</ul>\n\n<b>Voraussetzungen</b>\n<ul>\n<li>Android 16 oder neuer</li>\n<li>Synology NAS mit DSM und File Station, erreichbar per HTTPS</li>\n</ul>\n\n<b>FOSS</b>\nSynoCourier ist freie, quelloffene Software unter der EUPL-1.2. Quellcode: https://github.com/Chialya/SynoCourier\n\nSynoCourier ist ein privat entwickeltes Projekt und wird ohne Gewähr bereitgestellt. Prüfe regelmäßig, ob Sicherungen erfolgreich erstellt wurden.\n",
+          "en-US": "<i>SynoCourier</i> automatically backs up your call log and messages to your own Synology NAS and restores them when needed. The app is meant for private use: no cloud, no account, no ads and no tracking. Your data only goes to your NAS.\n\n<b>Note:</b> The app interface is currently available in German only.\n\n<b>Private and under your control</b>\n<ul>\n<li>Transfer via HTTPS directly to your NAS, no third-party server</li>\n<li>Credentials are stored encrypted on the device (AES-256-GCM, Android Keystore)</li>\n<li>Self-signed NAS certificates can optionally be pinned by fingerprint</li>\n<li>Existing backups are kept if something goes wrong</li>\n</ul>\n\n<b>Features</b>\n<ul>\n<li>Automatic backup: daily at a chosen time, battery-saving or exact, optionally only while charging</li>\n<li>Messenger backup: SMS, Signal and other messengers such as WhatsApp as modules that can be switched on or off individually</li>\n<li>Back up and restore the call log</li>\n<li>Automatic backups only add new entries, “Jetzt sichern” (back up now) does a full comparison</li>\n<li>Guided restore: add only missing entries or replace everything, with progress and result</li>\n<li>Overview of permissions, NAS connection and last backup</li>\n<li>Log of all operations, can be saved as a text file</li>\n</ul>\n\n<b>Requirements</b>\n<ul>\n<li>Android 16 or newer</li>\n<li>Synology NAS with DSM and File Station, reachable via HTTPS</li>\n</ul>\n\n<b>FOSS</b>\nSynoCourier is free and open-source software under the EUPL-1.2. Source code: https://github.com/Chialya/SynoCourier\n\nSynoCourier is a privately developed project and is provided without warranty. Check regularly that your backups were created successfully.\n"
+        }
+      },
+      "versions": {
+        "6dd495aed59cf0560aff8291a6546ceddb9bf1519015a12e71b1a087c6cb3baa": {
+          "added": 1797962306000,
+          "file": {
+            "name": "/de.dasuku.synocourier_384.apk",
+            "sha256": "6dd495aed59cf0560aff8291a6546ceddb9bf1519015a12e71b1a087c6cb3baa",
+            "size": 4026330
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "Build 384 (22.12.2026 18:53)",
+            "versionCode": 384,
+            "usesSdk": {
+              "minSdkVersion": 36,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_LOCAL_NETWORK"
+              },
+              {
+                "name": "android.permission.READ_SMS"
+              },
+              {
+                "name": "android.permission.WRITE_SMS"
+              },
+              {
+                "name": "android.permission.SEND_SMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_SMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_MMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_WAP_PUSH"
+              },
+              {
+                "name": "android.permission.READ_CALL_LOG"
+              },
+              {
+                "name": "android.permission.WRITE_CALL_LOG"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "de.dasuku.synocourier.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797808337000,
+    "timestamp": 1797962328000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -99,21 +99,23 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "Build 370 (21.12.2026 00:05)",
-      "suggestedVersionCode": "370",
-      "license": "Unknown",
+      "suggestedVersionName": "Build 384 (22.12.2026 18:53)",
+      "suggestedVersionCode": "384",
+      "license": "EUPL-1.2",
       "name": "SynoCourier",
       "added": 1797229912000,
       "packageName": "de.dasuku.synocourier",
-      "lastUpdated": 1797808319000,
+      "lastUpdated": 1797962306000,
       "localized": {
         "de-DE": {
-          "description": "<i>SynoCourier</i> sichert Anrufliste und Nachrichten automatisch auf dein eigenes Synology NAS und stellt sie bei Bedarf wieder her. Die App ist privat gedacht: keine Cloud, kein Konto, keine Werbung und kein Tracking. Deine Daten gehen nur an dein NAS.\n\n<b>Privat und unter deiner Kontrolle</b>\n<ul>\n<li>\u00dcbertragung per HTTPS direkt an dein NAS, kein Server Dritter</li>\n<li>Zugangsdaten werden verschl\u00fcsselt auf dem Ger\u00e4t gespeichert (AES-256-GCM, Android Keystore)</li>\n<li>Selbstsignierte NAS-Zertifikate lassen sich optional per Fingerprint absichern</li>\n<li>Alte Sicherungen bleiben bei Fehlern erhalten</li>\n</ul>\n\n<b>Das kann die App</b>\n<ul>\n<li>Automatisches Backup: t\u00e4glich zur gew\u00e4hlten Uhrzeit, energiesparend oder zeitgenau, optional nur w\u00e4hrend des Ladens</li>\n<li>Messenger-Backup: SMS, Signal und weitere Messenger wie WhatsApp als Module, einzeln ein- und ausschaltbar</li>\n<li>Anrufliste sichern und wiederherstellen</li>\n<li>Fortlaufendes Backup: auf Wunsch nur neue Eintr\u00e4ge erg\u00e4nzen</li>\n<li>Wiederherstellung per Assistent: nur fehlende Eintr\u00e4ge erg\u00e4nzen oder vollst\u00e4ndig ersetzen, mit Fortschritt und Ergebnis</li>\n<li>\u00dcbersicht \u00fcber Berechtigungen, NAS-Verbindung und letztes Backup</li>\n<li>Protokoll aller Vorg\u00e4nge, als Textdatei speicherbar</li>\n</ul>\n\n<b>Voraussetzungen</b>\n<ul>\n<li>Android 16 oder neuer</li>\n<li>Synology NAS mit DSM und File Station, erreichbar per HTTPS</li>\n</ul>\n\nSynoCourier ist ein privat entwickeltes Projekt und wird ohne Gew\u00e4hr bereitgestellt. Pr\u00fcfe regelm\u00e4\u00dfig, ob Sicherungen erfolgreich erstellt wurden.\n",
+          "description": "<i>SynoCourier</i> sichert Anrufliste und Nachrichten automatisch auf dein eigenes Synology NAS und stellt sie bei Bedarf wieder her. Die App ist privat gedacht: keine Cloud, kein Konto, keine Werbung und kein Tracking. Deine Daten gehen nur an dein NAS.\n\n<b>Privat und unter deiner Kontrolle</b>\n<ul>\n<li>\u00dcbertragung per HTTPS direkt an dein NAS, kein Server Dritter</li>\n<li>Zugangsdaten werden verschl\u00fcsselt auf dem Ger\u00e4t gespeichert (AES-256-GCM, Android Keystore)</li>\n<li>Selbstsignierte NAS-Zertifikate lassen sich optional per Fingerprint absichern</li>\n<li>Alte Sicherungen bleiben bei Fehlern erhalten</li>\n</ul>\n\n<b>Das kann die App</b>\n<ul>\n<li>Automatisches Backup: t\u00e4glich zur gew\u00e4hlten Uhrzeit, energiesparend oder zeitgenau, optional nur w\u00e4hrend des Ladens</li>\n<li>Messenger-Backup: SMS, Signal und weitere Messenger wie WhatsApp als Module, einzeln ein- und ausschaltbar</li>\n<li>Anrufliste sichern und wiederherstellen</li>\n<li>Automatische Backups erg\u00e4nzen nur neue Eintr\u00e4ge, \u201eJetzt sichern\u201c gleicht vollst\u00e4ndig ab</li>\n<li>Wiederherstellung per Assistent: nur fehlende Eintr\u00e4ge erg\u00e4nzen oder vollst\u00e4ndig ersetzen, mit Fortschritt und Ergebnis</li>\n<li>\u00dcbersicht \u00fcber Berechtigungen, NAS-Verbindung und letztes Backup</li>\n<li>Protokoll aller Vorg\u00e4nge, als Textdatei speicherbar</li>\n</ul>\n\n<b>Voraussetzungen</b>\n<ul>\n<li>Android 16 oder neuer</li>\n<li>Synology NAS mit DSM und File Station, erreichbar per HTTPS</li>\n</ul>\n\n<b>FOSS</b>\nSynoCourier ist freie, quelloffene Software unter der EUPL-1.2. Quellcode: https://github.com/Chialya/SynoCourier\n\nSynoCourier ist ein privat entwickeltes Projekt und wird ohne Gew\u00e4hr bereitgestellt. Pr\u00fcfe regelm\u00e4\u00dfig, ob Sicherungen erfolgreich erstellt wurden.\n",
           "name": "SynoCourier",
           "summary": "Anrufliste und Messenger-Backup automatisch auf ein Synology NAS sichern."
         },
         "en-US": {
+          "description": "<i>SynoCourier</i> automatically backs up your call log and messages to your own Synology NAS and restores them when needed. The app is meant for private use: no cloud, no account, no ads and no tracking. Your data only goes to your NAS.\n\n<b>Note:</b> The app interface is currently available in German only.\n\n<b>Private and under your control</b>\n<ul>\n<li>Transfer via HTTPS directly to your NAS, no third-party server</li>\n<li>Credentials are stored encrypted on the device (AES-256-GCM, Android Keystore)</li>\n<li>Self-signed NAS certificates can optionally be pinned by fingerprint</li>\n<li>Existing backups are kept if something goes wrong</li>\n</ul>\n\n<b>Features</b>\n<ul>\n<li>Automatic backup: daily at a chosen time, battery-saving or exact, optionally only while charging</li>\n<li>Messenger backup: SMS, Signal and other messengers such as WhatsApp as modules that can be switched on or off individually</li>\n<li>Back up and restore the call log</li>\n<li>Automatic backups only add new entries, \u201cJetzt sichern\u201d (back up now) does a full comparison</li>\n<li>Guided restore: add only missing entries or replace everything, with progress and result</li>\n<li>Overview of permissions, NAS connection and last backup</li>\n<li>Log of all operations, can be saved as a text file</li>\n</ul>\n\n<b>Requirements</b>\n<ul>\n<li>Android 16 or newer</li>\n<li>Synology NAS with DSM and File Station, reachable via HTTPS</li>\n</ul>\n\n<b>FOSS</b>\nSynoCourier is free and open-source software under the EUPL-1.2. Source code: https://github.com/Chialya/SynoCourier\n\nSynoCourier is a privately developed project and is provided without warranty. Check regularly that your backups were created successfully.\n",
           "icon": "icon_P7BIdgN_K5OTwGxESyjceXpPv9APn_5d32PoJgLad1Q=.png",
+          "name": "SynoCourier",
           "phoneScreenshots": [
             "01.png",
             "02.png",
@@ -122,11 +124,9 @@
             "05.png",
             "06.png",
             "07.png",
-            "08.png",
-            "09.png",
-            "10.png",
-            "11.png"
-          ]
+            "08.png"
+          ],
+          "summary": "Back up call log and messengers to your Synology NAS automatically."
         }
       }
     }
@@ -281,6 +281,96 @@
       }
     ],
     "de.dasuku.synocourier": [
+      {
+        "added": 1797962306000,
+        "apkName": "de.dasuku.synocourier_384.apk",
+        "hash": "6dd495aed59cf0560aff8291a6546ceddb9bf1519015a12e71b1a087c6cb3baa",
+        "hashType": "sha256",
+        "minSdkVersion": 36,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "de.dasuku.synocourier",
+        "sig": "b967a917743d6e207cfc53232234516f",
+        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
+        "size": 4026330,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.ACCESS_LOCAL_NETWORK",
+            null
+          ],
+          [
+            "android.permission.READ_SMS",
+            null
+          ],
+          [
+            "android.permission.WRITE_SMS",
+            null
+          ],
+          [
+            "android.permission.SEND_SMS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_SMS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_MMS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_WAP_PUSH",
+            null
+          ],
+          [
+            "android.permission.READ_CALL_LOG",
+            null
+          ],
+          [
+            "android.permission.WRITE_CALL_LOG",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.SCHEDULE_EXACT_ALARM",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "de.dasuku.synocourier.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 384,
+        "versionName": "Build 384 (22.12.2026 18:53)"
+      },
       {
         "added": 1797808319000,
         "apkName": "de.dasuku.synocourier_370.apk",
