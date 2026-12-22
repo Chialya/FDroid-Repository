@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797962328000
+    "timestamp": 1797979216000
   },
   "packages": {
     "de.dasuku.calculator_inator": {
@@ -82,6 +82,7 @@
     },
     "de.dasuku.synocourier": {
       "metadata": {
+        "added": 1797631984000,
         "lastUpdated": 1797962306000,
         "license": "EUPL-1.2",
         "screenshots": {
@@ -140,6 +141,7 @@
         }
       },
       "versions": {
+        "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1": null,
         "6dd495aed59cf0560aff8291a6546ceddb9bf1519015a12e71b1a087c6cb3baa": {
           "added": 1797962306000,
           "file": {
@@ -459,9 +461,6 @@
               }
             ]
           }
-        },
-        "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1": {
-          "releaseChannels": null
         }
       }
     }

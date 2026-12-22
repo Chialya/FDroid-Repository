@@ -1,0 +1,15 @@
+{
+  "repo": {
+    "timestamp": 1797979216000
+  },
+  "packages": {
+    "de.dasuku.synocourier": {
+      "metadata": {
+        "added": 1797631984000
+      },
+      "versions": {
+        "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1": null
+      }
+    }
+  }
+}

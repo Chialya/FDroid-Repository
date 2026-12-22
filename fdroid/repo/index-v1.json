@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797962328000,
+    "timestamp": 1797979216000,
     "version": 20002,
     "name": "Chialya F-Droid Repository",
     "icon": "icon.png",
@@ -103,7 +103,7 @@
       "suggestedVersionCode": "384",
       "license": "EUPL-1.2",
       "name": "SynoCourier",
-      "added": 1797229912000,
+      "added": 1797631984000,
       "packageName": "de.dasuku.synocourier",
       "lastUpdated": 1797962306000,
       "localized": {
@@ -640,96 +640,6 @@
         ],
         "versionCode": 323,
         "versionName": "Build 323 (18.12.2026 22:56)"
-      },
-      {
-        "added": 1797229912000,
-        "apkName": "de.dasuku.synocourier_321.apk",
-        "hash": "85703ca5a3a173ff6c5d8be5a89f8f67912adeceb8c3b5e62b408437639a5cc1",
-        "hashType": "sha256",
-        "minSdkVersion": 36,
-        "nativecode": [
-          "arm64-v8a",
-          "armeabi-v7a",
-          "x86",
-          "x86_64"
-        ],
-        "packageName": "de.dasuku.synocourier",
-        "sig": "b967a917743d6e207cfc53232234516f",
-        "signer": "76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a",
-        "size": 3711989,
-        "targetSdkVersion": 37,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ],
-          [
-            "android.permission.ACCESS_LOCAL_NETWORK",
-            null
-          ],
-          [
-            "android.permission.READ_SMS",
-            null
-          ],
-          [
-            "android.permission.WRITE_SMS",
-            null
-          ],
-          [
-            "android.permission.SEND_SMS",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_SMS",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_MMS",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_WAP_PUSH",
-            null
-          ],
-          [
-            "android.permission.READ_CALL_LOG",
-            null
-          ],
-          [
-            "android.permission.WRITE_CALL_LOG",
-            null
-          ],
-          [
-            "android.permission.POST_NOTIFICATIONS",
-            null
-          ],
-          [
-            "android.permission.SCHEDULE_EXACT_ALARM",
-            null
-          ],
-          [
-            "android.permission.WAKE_LOCK",
-            null
-          ],
-          [
-            "android.permission.ACCESS_NETWORK_STATE",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_BOOT_COMPLETED",
-            null
-          ],
-          [
-            "android.permission.FOREGROUND_SERVICE",
-            null
-          ],
-          [
-            "de.dasuku.synocourier.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 321,
-        "versionName": "3"
       }
     ]
   }
